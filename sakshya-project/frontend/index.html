@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAKSHYA (ಸಾಕ್ಷ್ಯ) — Karnataka Heritage &amp; Risk-Based Certificate Verification</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Exact 6 Palette Swatches from Reference Image 2 (download.jfif) */
+      --ink-midnight: #0D1D25;
+      --kaveri-teal: #104C64;
+      --granite-mist: #C6C6D0;
+      --sandstone-peach: #D59D80;
+      --terracotta-copper: #C0754D;
+      --kumkum-rust: #B6410F;
+
+      /* Reference Image 1 (Sri Venugopalaswamy Temple, Mysuru) Dusk & Stone Accents */
+      --citron-temple: #EAD95A;
+      --parchment-bg: #F6F0E6;
+      --ivory-card: #FFFDF9;
+      --espresso-deep: #24120A;
+      --umber-stone: #3A322D;
+    }
+
+    body {
+      background-color: var(--parchment-bg);
+      background-image:
+        radial-gradient(ellipse 80% 42% at 10% 0%, rgba(16, 76, 100, 0.13), transparent 65%),
+        radial-gradient(ellipse 70% 38% at 92% 4%, rgba(192, 117, 77, 0.15), transparent 62%),
+        radial-gradient(ellipse 85% 45% at 50% 100%, rgba(213, 157, 128, 0.18), transparent 70%);
+      color: #1A1614;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+    }
+
+    .font-poster {
+      font-family: 'Bodoni Moda', Georgia, serif;
+    }
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Reference Image 1: Mysuru Sri Venugopalaswamy Temple Dusk Poster */
+    .mysuru-poster-hero {
+      background:
+        radial-gradient(circle at 78% 22%, rgba(234, 217, 90, 0.24), transparent 44%),
+        radial-gradient(circle at 18% 78%, rgba(182, 65, 15, 0.42), transparent 52%),
+        linear-gradient(
+          168deg,
+          #0D1D25 0%,
+          #104C64 28%,
+          #7A5B63 54%,
+          #D59D80 72%,
+          #C0754D 86%,
+          #261B1A 100%
+        );
+      box-shadow: 0 28px 60px -18px rgba(13, 29, 37, 0.55);
+      border: 1px solid rgba(213, 157, 128, 0.28);
+    }
+
+    /* Wet Stone Courtyard Grid Overlay at Base of Hero (Image 1 motif) */
+    .courtyard-tiles {
+      background-image:
+        linear-gradient(to right, rgba(198, 198, 208, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(198, 198, 208, 0.08) 1px, transparent 1px);
+      background-size: 38px 22px;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    }
+
+    /* Reference Image 2: Atmospheric Espresso -> Peach -> Teal Gradient Backdrop */
+    .swatch-backdrop {
+      background: linear-gradient(
+        180deg,
+        #221109 0%,
+        #3A2115 24%,
+        #534B46 46%,
+        #D59D80 68%,
+        #3B666B 85%,
+        #104C64 100%
+      );
+      box-shadow: 0 28px 60px -18px rgba(34, 17, 9, 0.52);
+      border: 1px solid rgba(213, 157, 128, 0.28);
+    }
+
+    /* Reference Image 2: Overlapping Rounded Capsule Deck */
+    .heritage-pill {
+      border-radius: 9999px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.2s ease;
+      box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.28), 0 10px 22px rgba(0, 0, 0, 0.25);
+      position: relative;
+      cursor: pointer;
+    }
+    .heritage-pill + .heritage-pill {
+      margin-top: -13px;
+    }
+    .heritage-pill:hover {
+      transform: translateY(-6px) scale(1.018);
+      z-index: 25;
+      box-shadow: 0 16px 32px rgba(13, 29, 37, 0.38);
+    }
+    .heritage-pill.pill-active {
+      outline: 3px solid var(--citron-temple);
+      outline-offset: 2px;
+      z-index: 30;
+      transform: translateY(-4px) scale(1.018);
+    }
+
+    /* Civic Trust Cards */
+    .trust-card {
+      background: var(--ivory-card);
+      border: 1px solid rgba(16, 76, 100, 0.16);
+      box-shadow: 0 14px 36px -16px rgba(13, 29, 37, 0.14);
+    }
+    .trust-card-sandstone {
+      background: linear-gradient(155deg, #FFFDF9 0%, #F7ECE0 100%);
+      border: 1px solid rgba(192, 117, 77, 0.28);
+      box-shadow: 0 14px 36px -16px rgba(36, 18, 10, 0.13);
+    }
+    .trust-card-sovereign {
+      background: linear-gradient(152deg, #0D1D25 0%, #104C64 100%);
+      color: #F6F0E6;
+      border: 1px solid rgba(234, 217, 90, 0.26);
+      box-shadow: 0 18px 42px -14px rgba(13, 29, 37, 0.45);
+    }
+
+    .nav-capsule {
+      transition: all 0.2s ease;
+      border-radius: 9999px;
+      color: #3A322D;
+      border: 1px solid transparent;
+    }
+    .nav-capsule:hover {
+      background: rgba(16, 76, 100, 0.10);
+      color: #0D1D25;
+    }
+    .nav-capsule.active {
+      background: var(--kaveri-teal);
+      color: #FFFDF9;
+      box-shadow: 0 6px 16px -4px rgba(16, 76, 100, 0.48);
+    }
+
+    .btn-rust {
+      background: linear-gradient(135deg, var(--terracotta-copper) 0%, var(--kumkum-rust) 100%);
+      color: #FFFDF9;
+      border-radius: 9999px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px -6px rgba(182, 65, 15, 0.55);
+    }
+    .btn-rust:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 26px -6px rgba(182, 65, 15, 0.68);
+    }
+
+    .btn-teal {
+      background: linear-gradient(135deg, var(--kaveri-teal) 0%, var(--ink-midnight) 100%);
+      color: #FFFDF9;
+      border-radius: 9999px;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px -6px rgba(13, 29, 37, 0.48);
+    }
+    .btn-teal:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 26px -6px rgba(13, 29, 37, 0.60);
+    }
+
+    .btn-sand {
+      background: rgba(213, 157, 128, 0.28);
+      color: #24120A;
+      border: 1px solid rgba(192, 117, 77, 0.35);
+      border-radius: 9999px;
+      transition: all 0.16s ease;
+    }
+    .btn-sand:hover {
+      background: rgba(213, 157, 128, 0.48);
+    }
+
+    .input-gov {
+      background: #FAF5EE;
+      border: 1.5px solid rgba(16, 76, 100, 0.22);
+      color: #1A1614;
+      border-radius: 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .input-gov:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--kumkum-rust);
+      box-shadow: 0 0 0 3px rgba(182, 65, 15, 0.16);
+    }
+
+    .tall-wordmark {
+      letter-spacing: -0.04em;
+      line-height: 0.84;
+      transform: scaleY(1.26);
+      transform-origin: bottom center;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .seal-spin {
+      animation: slowSpin 42s linear infinite;
+    }
+
+    @keyframes diyaPulse {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .diya-flame {
+      animation: diyaPulse 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #EFE6D8; }
+    ::-webkit-scrollbar-thumb { background: var(--kaveri-teal); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--kumkum-rust); }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#B6410F] selection:text-white">
+
+  <!-- Official Civic Security Ribbon -->
+  <div class="bg-[#0D1D25] text-[#F6F0E6] text-[11px] py-1.5 px-4 border-b border-[#EAD95A]/20">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 font-semibold tracking-wide text-[#EAD95A]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#EAD95A]"></span>
+          GOVERNMENT OF KARNATAKA • REVENUE SERVICES PILOT
+        </span>
+        <span class="hidden sm:inline text-[#C6C6D0]/50">|</span>
+        <span class="hidden sm:inline text-[#D59D80]">Zero Auto-Rejection Policy • Role-Isolated Verification Gateway</span>
+      </div>
+      <div class="flex items-center gap-3 font-mono-code">
+        <span class="text-[#C6C6D0]">AES-256 VAULT</span>
+        <span class="text-[#C6C6D0]/40">•</span>
+        <span class="text-[#C6C6D0]">SHA-256 + HMAC QR</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Heritage Header -->
+  <header class="sticky top-0 z-40 bg-[#FFFDF9]/94 backdrop-blur-md border-b border-[#104C64]/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Emblem -->
+      <button type="button" onclick="goHome()" class="flex items-center gap-3 text-left group">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#0D1D25] via-[#104C64] to-[#B6410F] p-[2px] shadow-md group-hover:scale-105 transition">
+          <div class="w-full h-full rounded-full bg-[#FFFDF9] flex items-center justify-center">
+            <svg class="w-6 h-6 text-[#104C64]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L4 6v5c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 12l2 2 4-4" stroke="#B6410F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-editorial text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D1D25]">SAKSHYA</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#D59D80]/45 text-[#24120A] border border-[#C0754D]/35">ಸಾಕ್ಷ್ಯ</span>
+          </div>
+          <p class="text-[11px] text-[#104C64] font-semibold">Trust-First Certificate Forensics &amp; Issuance</p>
+        </div>
+      </button>
+
+      <!-- Dynamic Role-Scoped Navigation Pills -->
+      <nav id="role-nav" class="flex flex-wrap items-center gap-1.5 bg-[#F6F0E6] p-1.5 rounded-full border border-[#104C64]/15"></nav>
+
+      <!-- Session & Backend Status -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div id="api-status-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono-code bg-[#F6F0E6] border border-[#104C64]/20 text-[#3A322D]">
+          <span id="api-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="api-label">Connecting...</span>
+        </div>
+
+        <div id="user-pill" class="hidden items-center gap-2 bg-[#0D1D25] text-[#FFFDF9] pl-3.5 pr-1.5 py-1 rounded-full shadow-sm border border-[#EAD95A]/25">
+          <div class="text-right leading-tight">
+            <div id="user-pill-name" class="text-xs font-bold text-[#FFFDF9]">User</div>
+            <div id="user-pill-role" class="text-[10px] font-mono-code text-[#EAD95A]">ROLE</div>
+          </div>
+          <button onclick="logoutUser()" class="px-2.5 py-1 rounded-full bg-[#B6410F] hover:bg-[#96330A] text-[11px] font-bold text-white transition">
+            Sign Out
+          </button>
+        </div>
+
+        <button id="guest-signin-btn" onclick="scrollToAuthCard()" class="btn-teal px-4 py-2 text-xs font-bold">
+          Sign In / Sign Up
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Notification Toast -->
+  <div id="toast-bar" class="hidden max-w-7xl mx-auto px-4 sm:px-6 mt-4">
+    <div id="toast-inner" class="rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md"></div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 0: HERITAGE LANDING PAGE + MULTI-ROLE SIGN-UP / AUTH PORTAL      -->
+    <!-- ===================================================================== -->
+    <section id="view-auth" class="space-y-10">
+
+      <!-- TOP HERO SHOWCASE: Image 1 Mysuru Temple Poster + Image 2 Stacked Swatch Pill Deck -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Left 7 Cols: Sri Venugopala Swamy Temple / KRS Backwaters Heritage Poster -->
+        <div class="lg:col-span-7 mysuru-poster-hero rounded-[32px] p-6 sm:p-8 text-[#FFFDF9] relative overflow-hidden flex flex-col justify-between min-h-[470px]">
+          <!-- Wet Courtyard Stone Texture at bottom -->
+          <div class="courtyard-tiles absolute inset-x-0 bottom-0 h-36 pointer-events-none"></div>
+
+          <!-- Top Header Row with Curved Circular Heritage Stamp (Image 1 top-left motif) -->
+          <div class="flex items-start justify-between gap-4 relative z-20">
+            <div class="flex items-center gap-3">
+              <svg class="w-16 h-16 shrink-0 seal-spin" viewBox="0 0 120 120">
+                <defs>
+                  <path id="heritageSealPath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                </defs>
+                <circle cx="60" cy="60" r="22" fill="rgba(234,217,90,0.14)" stroke="#EAD95A" stroke-width="1.3"/>
+                <path d="M52 60l5 5 11-11" stroke="#EAD95A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text fill="#FFFDF9" font-size="9.1" font-weight="700" letter-spacing="2.05">
+                  <textPath href="#heritageSealPath" startOffset="0%">GOVT OF KARNATAKA • SAKSHYA SEAL •</textPath>
+                </text>
+              </svg>
+              <div>
+                <div class="text-[11px] font-mono-code uppercase tracking-[0.2em] text-[#D59D80]">Nadakacheri 5.0 • Sakala SLA</div>
+                <div class="text-sm sm:text-base font-bold text-white">Karnataka Revenue Verification</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end gap-1.5">
+              <span class="px-3 py-1 rounded-full bg-[#0D1D25]/60 backdrop-blur-md border border-[#EAD95A]/30 text-[11px] font-mono-code text-[#EAD95A]">
+                RBAC ISOLATED
+              </span>
+              <span class="text-[10px] font-mono-code text-[#C6C6D0] hidden sm:inline">Bhoomi • Kutumba • RCCMS</span>
+            </div>
+          </div>
+
+          <!-- Centerpiece: Giant Condensed Citron-Gold Wordmark behind Hoysala Stone Chariot -->
+          <div class="relative my-3 flex flex-col items-center justify-center select-none">
+            <div class="font-poster font-black text-[62px] sm:text-[88px] md:text-[102px] text-[#EAD95A] tall-wordmark text-center tracking-tight opacity-95 drop-shadow-[0_12px_28px_rgba(13,29,37,0.65)] pointer-events-none">
+              SAKSHYA
+            </div>
+
+            <!-- Detailed Hoysala Stone Chariot & Twin Guardian Elephants SVG (inspired by Image 1) -->
+            <svg class="w-80 sm:w-[370px] -mt-8 sm:-mt-10 relative z-10 drop-shadow-[0_16px_28px_rgba(13,29,37,0.75)]" viewBox="0 0 400 150" fill="none">
+              <defs>
+                <linearGradient id="hoysalaStone" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#554B4D"/>
+                  <stop offset="52%" stop-color="#352E30"/>
+                  <stop offset="100%" stop-color="#191516"/>
+                </linearGradient>
+                <linearGradient id="vimanaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4A4143"/>
+                  <stop offset="100%" stop-color="#262022"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Courtyard Stone Plinth -->
+              <rect x="24" y="130" width="352" height="12" rx="4" fill="#131011" stroke="#C6C6D0" stroke-opacity="0.28"/>
+              <rect x="44" y="120" width="312" height="10" rx="2" fill="#221D1E"/>
+
+              <!-- Ceremonial Oil Lamps (Diyas) flanking courtyard -->
+              <g class="diya-flame">
+                <ellipse cx="42" cy="113" rx="3.5" ry="5.5" fill="#EAD95A"/>
+                <ellipse cx="358" cy="113" rx="3.5" ry="5.5" fill="#EAD95A"/>
+              </g>
+              <path d="M35 118 h14 l-3 4 h-8 z" fill="#C0754D"/>
+              <path d="M351 118 h14 l-3 4 h-8 z" fill="#C0754D"/>
+
+              <!-- Carved Stone Chariot Wheels -->
+              <g>
+                <circle cx="104" cy="106" r="21" fill="#251F20" stroke="#D59D80" stroke-opacity="0.48" stroke-width="2.2"/>
+                <circle cx="104" cy="106" r="13" fill="none" stroke="#C6C6D0" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle cx="104" cy="106" r="6" fill="#B6410F"/>
+              </g>
+              <g>
+                <circle cx="296" cy="106" r="21" fill="#251F20" stroke="#D59D80" stroke-opacity="0.48" stroke-width="2.2"/>
+                <circle cx="296" cy="106" r="13" fill="none" stroke="#C6C6D0" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle cx="296" cy="106" r="6" fill="#B6410F"/>
+              </g>
+
+              <!-- Main Hoysala Shrine Structure -->
+              <rect x="128" y="58" width="144" height="62" fill="url(#hoysalaStone)" stroke="#D59D80" stroke-opacity="0.32"/>
+              <!-- Sanctum Inner Doorway -->
+              <rect x="184" y="70" width="32" height="50" fill="#0D1D25" stroke="#EAD95A" stroke-opacity="0.25"/>
+              <!-- Central Sanctuary Steps -->
+              <rect x="178" y="112" width="44" height="4" fill="#463E40"/>
+              <rect x="174" y="116" width="52" height="4" fill="#373032"/>
+              <rect x="170" y="120" width="60" height="5" fill="#292425"/>
+
+              <!-- Ornate Stepped Gopura / Vimana Roof -->
+              <path d="M106 58 L200 14 L294 58 Z" fill="url(#vimanaGrad)" stroke="#D59D80" stroke-opacity="0.4"/>
+              <rect x="116" y="48" width="168" height="10" rx="2" fill="#3D3436"/>
+              <rect x="138" y="36" width="124" height="11" rx="2" fill="#493F41"/>
+              <rect x="162" y="24" width="76" height="11" rx="2" fill="#574B4D"/>
+              <circle cx="200" cy="12" r="5.5" fill="#EAD95A"/>
+
+              <!-- Lathe-Turned Hoysala Pillars -->
+              <rect x="138" y="60" width="9" height="60" fill="#52484A"/>
+              <rect x="162" y="60" width="9" height="60" fill="#52484A"/>
+              <rect x="229" y="60" width="9" height="60" fill="#52484A"/>
+              <rect x="253" y="60" width="9" height="60" fill="#52484A"/>
+
+              <!-- Twin Guardian Elephants Flanking Steps (Image 1 foreground) -->
+              <path d="M144 120 c0-15 10-22 19-22 s14 7 14 22 z" fill="#42393B" stroke="#C6C6D0" stroke-opacity="0.22"/>
+              <path d="M223 120 c0-15 10-22 19-22 s14 7 14 22 z" fill="#42393B" stroke="#C6C6D0" stroke-opacity="0.22"/>
+            </svg>
+
+            <!-- Right-aligned Subtitle echoing "Sri Venugopala Swamy Temple / KRS backwaters" -->
+            <div class="text-right self-end -mt-6 mr-1 hidden sm:block relative z-20">
+              <div class="text-xs font-bold text-[#EAD95A]">Hoysala Stone Chariot • KRS Backwaters</div>
+              <div class="text-[11px] text-[#C6C6D0]">Symbol of Enduring Public Trust &amp; Civic Record</div>
+            </div>
+          </div>
+
+          <!-- Bottom Editorial Documentary Caption (Image 1 footer style) -->
+          <div class="relative z-20 space-y-3">
+            <p class="text-xs sm:text-sm text-[#F6F0E6]/92 leading-relaxed max-w-xl">
+              Inspired by 12th-century Hoysala craftsmanship in Mysuru, <strong class="text-[#EAD95A]">Sakshya</strong> anchors every Karnataka public certificate in immutable cryptographic proof—with human-in-the-loop fairness and strict role boundaries.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+              <span class="px-3 py-1 rounded-full bg-[#0D1D25]/75 border border-[#EAD95A]/35 text-[#EAD95A]">50% Instant Green Track</span>
+              <span class="px-3 py-1 rounded-full bg-[#104C64]/75 border border-[#C6C6D0]/25 text-white">75% Field Visits Avoided</span>
+              <span class="px-3 py-1 rounded-full bg-[#B6410F]/75 border border-[#D59D80]/30 text-white">Zero Auto-Rejection</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Image 2 Stacked Swatch Capsule Deck (#0D1D25 to #B6410F) -->
+        <div class="lg:col-span-5 swatch-backdrop rounded-[32px] p-6 sm:p-7 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-[#FFFDF9] mb-3">
+            <div>
+              <div class="text-[11px] font-mono-code uppercase tracking-widest text-[#D59D80]">Choose Your Clearance Layer</div>
+              <h2 class="font-editorial text-xl font-bold text-white">Role Access Palette</h2>
+            </div>
+            <span class="text-[11px] px-3 py-1 rounded-full bg-[#0D1D25]/50 border border-[#D59D80]/30 text-[#EAD95A] font-mono-code">Interactive Deck</span>
+          </div>
+
+          <!-- 6 Stacked Rounded Pills using EXACT hex codes from Reference Image 2 -->
+          <div class="my-auto py-2">
+            <!-- Swatch 1: #0D1D25 -->
+            <button type="button" onclick="selectRoleGateway('citizen')" id="deck-citizen"
+              class="heritage-pill w-full px-6 py-4 text-left bg-[#0D1D25] text-[#FFFDF9] border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-mono-code uppercase tracking-widest text-[#D59D80]">#0D1D25 • CITIZEN CLEARANCE</div>
+                <div class="text-base font-bold">Citizen Applicant Portal</div>
+                <div class="text-[11px] text-[#C6C6D0]">Sign up free, submit enclosures &amp; download QR</div>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#104C64] text-[#EAD95A]">Sign Up &rarr;</span>
+            </button>
+
+            <!-- Swatch 2: #104C64 -->
+            <button type="button" onclick="selectRoleGateway('ri_va')" id="deck-ri_va"
+              class="heritage-pill w-full px-6 py-4 text-left bg-[#104C64] text-[#FFFDF9] border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-mono-code uppercase tracking-widest text-[#EAD95A]">#104C64 • FIELD VERIFIER</div>
+                <div class="text-base font-bold">RI / VA Field Officer</div>
+                <div class="text-[11px] text-[#F6F0E6]/85">Spot-verify Red-lane cases &amp; submit endorsement</div>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0D1D25]/50 text-white">Officer &rarr;</span>
+            </button>
+
+            <!-- Swatch 3: #C6C6D0 -->
+            <button type="button" onclick="selectRoleGateway('da')" id="deck-da"
+              class="heritage-pill w-full px-6 py-4 text-left bg-[#C6C6D0] text-[#0D1D25] border border-black/10 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-mono-code uppercase tracking-widest text-[#104C64] font-bold">#C6C6D0 • SIGNING AUTHORITY</div>
+                <div class="text-base font-extrabold">DA Signing Desk (Tahsildar)</div>
+                <div class="text-[11px] text-[#24120A]/80">Registry cross-check &amp; sign SHA-256 QR certs</div>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0D1D25] text-[#EAD95A]">DA Desk &rarr;</span>
+            </button>
+
+            <!-- Swatch 4: #D59D80 -->
+            <button type="button" onclick="selectRoleGateway('oversight')" id="deck-oversight"
+              class="heritage-pill w-full px-6 py-4 text-left bg-[#D59D80] text-[#24120A] border border-black/10 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-mono-code uppercase tracking-widest text-[#B6410F] font-bold">#D59D80 • DISTRICT COMMAND</div>
+                <div class="text-base font-extrabold">AC / DC Oversight &amp; Benchmark</div>
+                <div class="text-[11px] text-[#24120A]/85">Sakala SLA heatmaps, fraud recall &amp; audit trail</div>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#24120A] text-[#EAD95A]">AC / DC &rarr;</span>
+            </button>
+
+            <!-- Swatch 5: #C0754D -->
+            <button type="button" onclick="navigateTo('verifier')" id="deck-verifier"
+              class="heritage-pill w-full px-6 py-4 text-left bg-[#C0754D] text-[#FFFDF9] border border-white/10 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-mono-code uppercase tracking-widest text-[#0D1D25] font-bold">#C0754D • OPEN PUBLIC SEAL</div>
+                <div class="text-base font-bold">Public Signed QR Verifier</div>
+                <div class="text-[11px] text-[#FFFDF9]/90">Verify SHA-256 + HMAC seal without login</div>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0D1D25] text-white">Verify &rarr;</span>
+            </button>
+
+            <!-- Swatch 6: #B6410F -->
+            <div onclick="showBoundaryInfo()" class="heritage-pill w-full px-6 py-3.5 bg-[#B6410F] text-[#FFFDF9] border border-white/15 flex items-center justify-between">
+              <div class="text-xs">
+                <span class="font-mono-code text-[10px] uppercase tracking-wider text-[#EAD95A] block">#B6410F • STRICT RBAC FIREWALL</span>
+                <span class="font-semibold">Citizens are strictly locked out of DA, RI/VA &amp; AC/DC dashboards.</span>
+              </div>
+              <span class="font-mono-code text-[10px] px-2.5 py-1 rounded-full bg-[#0D1D25]/60 text-[#EAD95A] shrink-0">403 Guard</span>
+            </div>
+          </div>
+
+          <!-- Custom Calligraphic Signature Flourish (inspired by bottom of Image 2) -->
+          <div class="flex items-center justify-between pt-2">
+            <span class="text-[11px] font-mono-code text-[#FFFDF9]/75">6-Layer Karnataka Heritage Palette</span>
+            <svg class="w-16 h-6 text-[#FFFDF9]/80" viewBox="0 0 90 30" fill="none">
+              <path d="M12 22 C18 6, 26 6, 22 18 C19 25, 30 22, 35 15 C38 11, 34 21, 41 19 C46 17, 49 12, 52 17 C55 21, 61 14, 65 18 C69 22, 54 27, 44 26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LANDING PAGE PLAYGROUND: LIVE 3-LANE TRIAGE SIMULATOR -->
+      <div class="trust-card-sandstone rounded-[28px] p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#C0754D]/25 pb-4 mb-5">
+          <div>
+            <span class="text-[11px] font-mono-code uppercase tracking-widest text-[#B6410F] font-bold">Interactive Heritage Sandbox • Try Before Signing In</span>
+            <h3 class="font-editorial text-xl sm:text-2xl font-bold text-[#0D1D25] mt-0.5">How Sakshya Routes Every Certificate Fairly</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setSimScore(14)" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#104C64] text-white hover:opacity-90">
+              Clean Record (Score 14)
+            </button>
+            <button type="button" onclick="setSimScore(48)" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#D59D80] text-[#24120A] hover:opacity-90">
+              Blurry Kannada Scan (Score 48)
+            </button>
+            <button type="button" onclick="setSimScore(86)" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#B6410F] text-white hover:opacity-90">
+              Tampered Income (Score 86)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="sim-slider" class="text-xs font-bold uppercase tracking-wider text-[#104C64]">Drag Simulated Risk Index</label>
+              <span id="sim-score-pill" class="font-mono-code text-sm font-extrabold px-3 py-1 rounded-full bg-[#0D1D25] text-[#EAD95A]">14 / 100</span>
+            </div>
+            <input id="sim-slider" type="range" min="0" max="100" value="14" oninput="setSimScore(this.value)" class="w-full accent-[#B6410F] cursor-pointer" />
+            <div class="flex justify-between text-[11px] font-mono-code text-[#3A322D]">
+              <span>0–30: Fast-Track</span>
+              <span>31–70: Desk Check</span>
+              <span>71–100: Field Visit</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] border border-[#104C64]/18 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div id="sim-lane-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#104C64]/15 text-[#104C64]">
+                Green: Fast-Track Approval
+              </div>
+              <h4 id="sim-title" class="font-editorial text-lg font-bold text-[#0D1D25]">Routed Directly to DA Signing Desk</h4>
+              <p id="sim-desc" class="text-xs text-[#3A322D] leading-relaxed">
+                Kutumba income, Bhoomi RTC, and GIS Hobli boundaries match 100%. Zero field visit needed; Tahsildar signs and issues a tamper-proof QR certificate.
+              </p>
+            </div>
+            <div class="shrink-0 text-right font-mono-code text-[11px] bg-[#F6F0E6] p-3 rounded-xl border border-[#104C64]/15">
+              <div class="text-[#104C64] font-bold">Auto-Reject: NEVER</div>
+              <div id="sim-owner" class="text-[#B6410F] font-semibold mt-0.5">Handler: DA Desk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MULTI-ROLE SIGN-UP & AUTHENTICATION STUDIO -->
+      <div id="auth-card" class="trust-card rounded-[32px] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#104C64]/15 pb-5 mb-6">
+          <div>
+            <span class="text-xs font-mono-code uppercase tracking-widest text-[#B6410F] font-bold">Role-Differentiated Onboarding &amp; Access Control</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-[#0D1D25] mt-0.5">Sign Up or Sign In by Civic Role</h3>
+          </div>
+
+          <!-- Sign Up / Sign In Toggle -->
+          <div class="inline-flex p-1.5 rounded-full bg-[#F6F0E6] border border-[#104C64]/15">
+            <button type="button" id="mode-btn-signup" onclick="setAuthMode('signup')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#B6410F] text-white transition">
+              Create Role Account (Sign Up)
+            </button>
+            <button type="button" id="mode-btn-signin" onclick="setAuthMode('signin')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-[#3A322D] transition">
+              Sign In
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left 7 Cols: Role Selector + Tailored Sign-Up / Sign-In Form -->
+          <div class="lg:col-span-7 space-y-5">
+
+            <!-- 4 Distinct Role Cards -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#104C64] mb-2">
+                Step 1 — Choose Your Official Role Track
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" onclick="setSelectedRole('citizen')" id="role-tab-citizen" class="p-3 rounded-2xl text-xs font-bold border-2 border-[#0D1D25] bg-[#0D1D25] text-white text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span>Citizen</span>
+                    <span class="w-2 h-2 rounded-full bg-[#EAD95A]"></span>
+                  </div>
+                  <div class="text-[10px] text-[#D59D80] font-normal mt-0.5">Self-Enrollment</div>
+                </button>
+                <button type="button" onclick="setSelectedRole('ri_va')" id="role-tab-ri_va" class="p-3 rounded-2xl text-xs font-bold border border-[#104C64]/20 bg-[#FAF5EE] text-[#1A1614] text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span>RI / VA</span>
+                    <span class="w-2 h-2 rounded-full bg-[#104C64]"></span>
+                  </div>
+                  <div class="text-[10px] opacity-75 font-normal mt-0.5">Field Cadre</div>
+                </button>
+                <button type="button" onclick="setSelectedRole('da')" id="role-tab-da" class="p-3 rounded-2xl text-xs font-bold border border-[#104C64]/20 bg-[#FAF5EE] text-[#1A1614] text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span>DA / Tahsildar</span>
+                    <span class="w-2 h-2 rounded-full bg-[#C0754D]"></span>
+                  </div>
+                  <div class="text-[10px] opacity-75 font-normal mt-0.5">Signing Desk</div>
+                </button>
+                <button type="button" onclick="setSelectedRole('oversight')" id="role-tab-oversight" class="p-3 rounded-2xl text-xs font-bold border border-[#104C64]/20 bg-[#FAF5EE] text-[#1A1614] text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span>AC / DC</span>
+                    <span class="w-2 h-2 rounded-full bg-[#B6410F]"></span>
+                  </div>
+                  <div class="text-[10px] opacity-75 font-normal mt-0.5">District Command</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- TAILORED MULTI-ROLE SIGN-UP FORM -->
+            <form id="signup-form" onsubmit="handleSignUp(event)" class="space-y-4">
+              <div id="signup-role-banner" class="p-3.5 rounded-2xl bg-[#0D1D25] text-[#F6F0E6] border border-[#D59D80]/30 text-xs leading-relaxed">
+                <strong class="text-[#EAD95A]">Citizen Self-Registration:</strong> No government key required. Citizens receive a private applicant workspace and are strictly blocked from viewing officer queues or the DA Signing Desk.
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#3A322D] mb-1">Full Legal Name</label>
+                  <input id="reg-fullname" type="text" required oninput="updateLivePassPreview()" placeholder="e.g. Ananya Gowda" class="input-gov w-full px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#3A322D] mb-1">Username</label>
+                  <input id="reg-username" type="text" required oninput="updateLivePassPreview()" placeholder="e.g. ananya.g" class="input-gov w-full px-3.5 py-2.5 text-sm font-mono-code" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#3A322D] mb-1">Email or Mobile Number</label>
+                  <input id="reg-contact" type="text" required placeholder="e.g. ananya@karnataka.in" class="input-gov w-full px-3.5 py-2.5 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#3A322D] mb-1">Password (min 6 chars)</label>
+                  <input id="reg-password" type="password" required minlength="6" placeholder="Create strong password" class="input-gov w-full px-3.5 py-2.5 text-sm" />
+                </div>
+
+                <!-- CITIZEN-SPECIFIC SIGN-UP FIELDS -->
+                <div id="citizen-signup-block" class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3.5 p-3.5 rounded-2xl bg-[#F6F0E6] border border-[#104C64]/15">
+                  <div>
+                    <label class="block text-[11px] font-bold text-[#104C64] mb-1">Home Hobli</label>
+                    <select id="reg-cit-hobli" onchange="updateLivePassPreview()" class="input-gov w-full px-3 py-2 text-xs">
+                      <option value="Kengeri">Kengeri (Bengaluru South)</option>
+                      <option value="Yelahanka">Yelahanka (Bengaluru North)</option>
+                      <option value="Bidadi">Bidadi (Ramanagara)</option>
+                      <option value="Nelamangala">Nelamangala (Bengaluru Rural)</option>
+                      <option value="Anekal">Anekal (Bengaluru Urban)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-[#104C64] mb-1">Kutumba Family ID (Optional)</label>
+                    <input id="reg-kutumba" type="text" oninput="updateLivePassPreview()" placeholder="KTB-2026-1002" class="input-gov w-full px-3 py-2 text-xs font-mono-code" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-[#104C64] mb-1">Preferred Script</label>
+                    <select id="reg-lang" onchange="updateLivePassPreview()" class="input-gov w-full px-3 py-2 text-xs">
+                      <option value="ಕನ್ನಡ + English">ಕನ್ನಡ + English (Bilingual)</option>
+                      <option value="English">English</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- OFFICER-SPECIFIC SIGN-UP FIELDS (RI/VA, DA, OVERSIGHT) -->
+                <div id="officer-signup-block" class="hidden sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-4 rounded-2xl bg-[#D59D80]/22 border border-[#B6410F]/30">
+                  <div>
+                    <label id="reg-cadre-label" class="block text-[11px] font-bold text-[#24120A] mb-1">Official Cadre Designation *</label>
+                    <select id="reg-cadre" onchange="updateLivePassPreview()" class="input-gov w-full px-3 py-2 text-xs font-semibold"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-[#24120A] mb-1">Posted Hobli / Taluk Jurisdiction *</label>
+                    <select id="reg-off-hobli" onchange="updateLivePassPreview()" class="input-gov w-full px-3 py-2 text-xs">
+                      <option value="Kengeri">Kengeri Hobli (Bengaluru South)</option>
+                      <option value="Yelahanka">Yelahanka Hobli (Bengaluru North)</option>
+                      <option value="Bidadi">Bidadi Hobli (Ramanagara)</option>
+                      <option value="Nelamangala">Nelamangala Hobli</option>
+                      <option value="Anekal">Anekal Hobli</option>
+                      <option value="All Hoblis">All Hoblis (District / Sub-Division)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-[#B6410F] mb-1">Karnataka HRMS Employee ID *</label>
+                    <input id="reg-employee-id" type="text" oninput="updateLivePassPreview()" placeholder="e.g. KA-REV-4082" class="input-gov w-full px-3 py-2 text-xs font-mono-code" />
+                  </div>
+                  <div>
+                    <label id="reg-token-label" class="block text-[11px] font-bold text-[#B6410F] mb-1">Department Authorization Key *</label>
+                    <input id="reg-dept-key" type="password" placeholder="Enter Revenue Nodal Key" class="input-gov w-full px-3 py-2 text-xs font-mono-code" />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-rust w-full py-3.5 font-bold text-sm tracking-wide">
+                Complete Role Sign-Up &amp; Issue Encrypted Session &rarr;
+              </button>
+            </form>
+
+            <!-- SIGN-IN FORM -->
+            <form id="signin-form" onsubmit="handleSignIn(event)" class="hidden space-y-4">
+              <div class="p-3.5 rounded-2xl bg-[#F6F0E6] border border-[#104C64]/18 text-xs text-[#3A322D] flex flex-wrap items-center justify-between gap-3">
+                <span>Authenticating into <strong id="signin-role-label" class="text-[#0D1D25]">Citizen</strong> gate. Mismatched roles are rejected by the RBAC boundary.</span>
+                <label class="inline-flex items-center gap-1.5 whitespace-nowrap font-bold text-[#104C64] cursor-pointer">
+                  <input type="checkbox" id="enforce-expected-role" checked class="accent-[#B6410F] rounded" />
+                  Strict role lock
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-[#3A322D] mb-1">Username</label>
+                  <input id="login-username" type="text" required placeholder="e.g. manjula.citizen" class="input-gov w-full px-3.5 py-2.5 text-sm font-mono-code" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-[#3A322D] mb-1">Password</label>
+                  <input id="login-password" type="password" required placeholder="Enter password" class="input-gov w-full px-3.5 py-2.5 text-sm" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-teal w-full py-3.5 font-bold text-sm tracking-wide">
+                Sign In &amp; Open Authorized Workspace &rarr;
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 5 Cols: Live Heritage Credential Pass Preview + One-Click Pilot Accounts -->
+          <div class="lg:col-span-5 space-y-4">
+
+            <!-- Live Dynamic Heritage Pass Card -->
+            <div id="live-pass-card" class="rounded-[28px] p-5 text-[#FFFDF9] bg-gradient-to-br from-[#0D1D25] via-[#104C64] to-[#24120A] border border-[#EAD95A]/30 shadow-lg space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono-code uppercase tracking-widest text-[#EAD95A]">Live Credential Preview</span>
+                <span id="pass-clearance-badge" class="text-[10px] font-mono-code px-2.5 py-0.5 rounded-full bg-[#D59D80] text-[#24120A] font-bold">CITIZEN PASS</span>
+              </div>
+              <div>
+                <div id="pass-holder-name" class="font-editorial text-xl font-bold text-white">New Applicant</div>
+                <div id="pass-holder-sub" class="text-xs font-mono-code text-[#C6C6D0] mt-0.5">@username • Kengeri Hobli</div>
+              </div>
+              <div class="pt-2 border-t border-white/15 grid grid-cols-2 gap-2 text-[11px]">
+                <div>
+                  <span class="text-[#D59D80] block text-[10px] uppercase">Permitted Views</span>
+                  <span id="pass-allowed" class="font-semibold text-white">Citizen Portal + QR Verifier</span>
+                </div>
+                <div>
+                  <span class="text-[#D59D80] block text-[10px] uppercase">Blocked Views</span>
+                  <span id="pass-blocked" class="font-semibold text-[#EAD95A]">DA Desk, RI/VA, AC/DC</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Instant Pilot Sandbox Login Cards -->
+            <div class="trust-card-sandstone rounded-[28px] p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#B6410F]">1-Click Pilot Accounts</span>
+                <span class="text-[10px] font-mono-code px-2.5 py-0.5 rounded-full bg-[#104C64]/12 text-[#104C64] font-bold">Instant Test</span>
+              </div>
+              <p class="text-xs text-[#3A322D] leading-relaxed">
+                Click any persona below to sign in immediately and verify how Citizens are locked out of officer dashboards:
+              </p>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="quickDemoLogin('citizen', 'manjula.citizen', 'Citizen@2026')" class="p-2.5 rounded-2xl bg-[#0D1D25] text-white text-left hover:opacity-95 transition">
+                  <div class="text-[10px] font-mono-code text-[#EAD95A]">CITIZEN</div>
+                  <div class="text-xs font-bold">Manjula Naik</div>
+                </button>
+                <button type="button" onclick="quickDemoLogin('ri_va', 'riva.kengeri', 'Field@2026')" class="p-2.5 rounded-2xl bg-[#104C64] text-white text-left hover:opacity-95 transition">
+                  <div class="text-[10px] font-mono-code text-[#D59D80]">RI / VA FIELD</div>
+                  <div class="text-xs font-bold">Ramesh Hegde</div>
+                </button>
+                <button type="button" onclick="quickDemoLogin('da', 'da.tahsildar', 'Desk@2026')" class="p-2.5 rounded-2xl bg-[#C6C6D0] text-[#0D1D25] text-left hover:opacity-95 transition">
+                  <div class="text-[10px] font-mono-code text-[#104C64] font-bold">DA SIGNING DESK</div>
+                  <div class="text-xs font-extrabold">Smt. Kavitha Rao</div>
+                </button>
+                <button type="button" onclick="quickDemoLogin('oversight', 'dc.oversight', 'Oversight@2026')" class="p-2.5 rounded-2xl bg-[#B6410F] text-white text-left hover:opacity-95 transition">
+                  <div class="text-[10px] font-mono-code text-[#EAD95A]">AC / DC OVERSIGHT</div>
+                  <div class="text-xs font-bold">Dr. Harish Murthy</div>
+                </button>
+              </div>
+
+              <details class="pt-2 border-t border-[#C0754D]/25 text-[11px] text-[#3A322D]">
+                <summary class="font-bold text-[#24120A] cursor-pointer select-none">Show Officer Sign-Up Nodal Keys</summary>
+                <div class="mt-2 space-y-1 font-mono-code bg-[#FFFDF9] p-3 rounded-xl border border-[#104C64]/15">
+                  <div>RI / VA Key: <span class="font-bold text-[#104C64]">REV-RIVA-2026</span></div>
+                  <div>DA Key: <span class="font-bold text-[#B6410F]">REV-DA-2026</span></div>
+                  <div>AC / DC Key: <span class="font-bold text-[#0D1D25]">REV-DC-2026</span></div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: HTTP 403 HOYSALA SANCTUARY GATEKEEPER (RBAC BOUNDARY SHIELD)  -->
+    <!-- ===================================================================== -->
+    <section id="view-forbidden" class="hidden">
+      <div class="max-w-2xl mx-auto trust-card-sovereign rounded-[32px] p-8 sm:p-10 text-center space-y-5 relative overflow-hidden">
+        <div class="w-16 h-16 mx-auto rounded-full bg-[#B6410F]/25 border-2 border-[#D59D80] flex items-center justify-center text-[#EAD95A]">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <div class="inline-block px-3.5 py-1 rounded-full bg-[#B6410F]/40 border border-[#D59D80]/40 text-xs font-mono-code text-[#EAD95A]">
+          HTTP 403 • CLEARANCE BOUNDARY ENFORCED
+        </div>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">Restricted Revenue Department Sanctuary</h2>
+        <p id="forbidden-msg" class="text-sm text-[#D59D80] leading-relaxed">
+          Your active session does not hold clearance for this internal government dashboard.
+        </p>
+        <div class="p-3.5 rounded-2xl bg-[#0D1D25]/70 border border-white/10 text-xs text-[#C6C6D0] font-mono-code">
+          Audit Policy: Cross-role navigation attempts are blocked at both UI router &amp; FastAPI RBAC middleware.
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="goHome()" class="btn-rust px-6 py-2.5 text-xs sm:text-sm font-bold">
+            Return to My Authorized Workspace
+          </button>
+          <button onclick="logoutUser()" class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold text-white transition">
+            Switch Role Account
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: CITIZEN PORTAL (CITIZEN CLEARANCE ONLY)                       -->
+    <!-- ===================================================================== -->
+    <section id="view-citizen" class="hidden space-y-6">
+      <div class="trust-card-sandstone rounded-[28px] p-6 sm:p-7">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#104C64]/12 text-[#104C64] text-[11px] font-bold uppercase tracking-wider mb-2">
+              Citizen Applicant Workspace • Zero Auto-Rejection
+            </div>
+            <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-[#0D1D25]">
+              Submit Enclosure &amp; Instant Explainable Triage
+            </h1>
+            <p class="text-xs sm:text-sm text-[#3A322D] mt-1.5 leading-relaxed">
+              Your document is encrypted into the AES-256 vault, scanned with OpenCV sharpness &amp; Error Level Analysis, and cross-checked against <strong class="text-[#0D1D25]">Bhoomi, Kutumba, RCCMS &amp; GIS</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="navigateTo('signing')" class="px-3.5 py-2 rounded-full bg-[#B6410F]/12 border border-[#B6410F]/35 text-[#B6410F] text-xs font-bold hover:bg-[#B6410F]/20 transition">
+              Test DA Lock (403 Check)
+            </button>
+            <div class="bg-[#FFFDF9] px-4 py-2 rounded-2xl border border-[#104C64]/15 text-right">
+              <div class="text-[10px] font-mono-code text-[#104C64] uppercase">My Submissions</div>
+              <div id="cit-stat-count" class="font-mono-code text-xl font-extrabold text-[#0D1D25]">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Scenario Presets -->
+        <div class="mt-5 pt-4 border-t border-[#C0754D]/25 flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#B6410F] mr-1">Demo Scenarios:</span>
+          <button type="button" onclick="loadPreset('green')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#104C64] text-white hover:opacity-90">
+            1. Clean Fast-Track (Green)
+          </button>
+          <button type="button" onclick="loadPreset('yellow_blur')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#D59D80] text-[#24120A] hover:opacity-90">
+            2a. Blurry Scan (Yellow)
+          </button>
+          <button type="button" onclick="loadPreset('yellow_spell')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#D59D80] text-[#24120A] hover:opacity-90">
+            2b. Name Variance (Yellow)
+          </button>
+          <button type="button" onclick="loadPreset('red_income')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#C0754D] text-white hover:opacity-90">
+            3. Tampered Income (Red)
+          </button>
+          <button type="button" onclick="loadPreset('red_rccms')" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#B6410F] text-white hover:opacity-90">
+            4. RCCMS Dispute (Red)
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Citizen Application Form -->
+        <form id="apply-form" onsubmit="submitApplication(event)" class="lg:col-span-6 trust-card rounded-[28px] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#104C64]/15 pb-3">
+            <h2 class="font-editorial text-xl font-bold text-[#0D1D25]">Income Certificate Application</h2>
+            <span class="text-[11px] font-mono-code px-2.5 py-0.5 rounded-full bg-[#104C64]/12 text-[#104C64] font-semibold">FORM-C PILOT</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-[#3A322D] mb-1">Applicant Full Name</label>
+              <input id="f-name" type="text" required value="Manjula Naik" class="input-gov w-full px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#3A322D] mb-1">Kutumba Family ID</label>
+              <input id="f-kutumba" type="text" required value="KTB-2026-1001" class="input-gov w-full px-3.5 py-2 text-sm font-mono-code" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#3A322D] mb-1">Bhoomi Survey No.</label>
+              <input id="f-survey" type="text" required value="41/2" class="input-gov w-full px-3.5 py-2 text-sm font-mono-code" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#3A322D] mb-1">Declared Annual Income (Rs.)</label>
+              <input id="f-income" type="number" required value="110000" class="input-gov w-full px-3.5 py-2 text-sm font-mono-code" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#3A322D] mb-1">Village</label>
+              <input id="f-village" type="text" required value="Kengeri" class="input-gov w-full px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#3A322D] mb-1">Hobli Jurisdiction</label>
+              <select id="f-hobli" class="input-gov w-full px-3.5 py-2 text-sm">
+                <option value="Kengeri">Kengeri (Bengaluru South)</option>
+                <option value="Yelahanka">Yelahanka (Bengaluru North)</option>
+                <option value="Bidadi">Bidadi (Ramanagara)</option>
+                <option value="Nelamangala">Nelamangala (Bengaluru Rural)</option>
+                <option value="Anekal">Anekal (Bengaluru Urban)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Enclosure Upload -->
+          <div class="p-4 rounded-2xl bg-[#FAF5EE] border-2 border-dashed border-[#104C64]/35 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-bold text-[#0D1D25]">Supporting Enclosure (PNG / JPG)</label>
+              <button type="button" id="attach-sample-btn" onclick="attachCurrentPresetSample()" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#D59D80]/55 text-[#24120A] hover:bg-[#D59D80] transition">
+                Attach 01_GREEN_clean_manjula.png
+              </button>
+            </div>
+            <input id="f-file" type="file" accept="image/*" onchange="previewSelectedFile(this.files[0])" class="w-full text-xs text-[#3A322D] file:mr-3 file:py-1.5 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#104C64] file:text-white hover:file:bg-[#B6410F] cursor-pointer" />
+            <div id="file-preview-box" class="hidden flex items-center gap-3 pt-1">
+              <img id="file-preview-img" src="" alt="Preview" class="w-16 h-12 object-cover rounded-lg border border-[#104C64]/25 bg-white" />
+              <div class="flex-1 min-w-0">
+                <div id="file-preview-name" class="text-xs font-mono-code font-bold text-[#0D1D25] truncate"></div>
+                <div class="text-[10px] text-[#104C64]">Ready for OpenCV sharpness &amp; ELA tamper check</div>
+              </div>
+              <button type="button" onclick="clearAttachedFile()" class="text-[11px] font-bold text-[#B6410F] underline">Remove</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-rust w-full py-3.5 font-bold text-sm tracking-wide">
+            Run Forensic Extraction &amp; Submit Application
+          </button>
+        </form>
+
+        <!-- Real-Time AI & Registry Triage -->
+        <div class="lg:col-span-6 trust-card rounded-[28px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-[#104C64]/15 pb-3 mb-4">
+              <h2 class="font-editorial text-xl font-bold text-[#0D1D25]">Real-Time AI &amp; Registry Triage</h2>
+              <span id="res-appid" class="text-[11px] font-mono-code px-3 py-1 rounded-full bg-[#F6F0E6] text-[#104C64] font-bold">Awaiting Submit</span>
+            </div>
+
+            <div id="triage-placeholder" class="py-12 px-4 text-center space-y-3">
+              <div class="w-14 h-14 mx-auto rounded-full bg-[#F6F0E6] flex items-center justify-center text-[#104C64]">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="text-sm text-[#3A322D] max-w-md mx-auto">
+                Submit an application on the left to inspect live OCR confidence gating, Error Level Analysis (ELA), and SHAP/XAI feature attributions.
+              </p>
+            </div>
+
+            <div id="triage-result" class="hidden space-y-4">
+              <div class="p-4 rounded-2xl bg-[#0D1D25] text-white flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-[10px] font-mono-code uppercase tracking-wider text-[#D59D80]">Assigned Verification Lane</div>
+                  <div id="res-queue" class="text-lg font-extrabold mt-0.5 text-[#EAD95A]">Green: Fast-track</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[10px] font-mono-code uppercase tracking-wider text-[#D59D80]">Explainable Risk Index</div>
+                  <div class="font-mono-code text-3xl font-extrabold text-white"><span id="res-score">8</span><span class="text-xs text-[#C6C6D0] font-normal"> / 100</span></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-3 rounded-2xl bg-[#F6F0E6] border border-[#104C64]/15">
+                  <div class="text-[11px] font-semibold text-[#104C64]">OCR Confidence</div>
+                  <div id="res-ocr" class="font-mono-code text-base font-extrabold text-[#0D1D25] mt-0.5">97%</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#F6F0E6] border border-[#104C64]/15">
+                  <div class="text-[11px] font-semibold text-[#104C64]">ELA Tamper</div>
+                  <div id="res-tamper" class="font-mono-code text-base font-extrabold text-[#0D1D25] mt-0.5">12/100</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#F6F0E6] border border-[#104C64]/15">
+                  <div class="text-[11px] font-semibold text-[#104C64]">RF Risk Prob</div>
+                  <div id="res-ml" class="font-mono-code text-base font-extrabold text-[#B6410F] mt-0.5">0.04</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#104C64] mb-2">XAI / SHAP Feature Attributions</div>
+                <div id="res-xai" class="space-y-2"></div>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#104C64] mb-1.5">Human-Readable Flag Summary</div>
+                <ul id="res-reasons" class="space-y-1 text-xs text-[#1A1614]"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#104C64]/10 flex items-center justify-between text-[11px] text-[#104C64] font-semibold">
+            <span>Zero Auto-Rejection Policy Enforced</span>
+            <span>AES-256 Vault Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Applications Table (Strictly Citizen's Own Records) -->
+      <div class="trust-card rounded-[28px] p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-editorial text-xl font-bold text-[#0D1D25]">My Submitted Applications &amp; Issued QR Certificates</h3>
+            <p class="text-xs text-[#104C64]">Strict isolation: only applications owned by your authenticated Citizen account appear here.</p>
+          </div>
+          <button onclick="loadCitizenApps()" class="btn-sand px-4 py-1.5 text-xs font-bold">Refresh My Records</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[#104C64]/15 text-[#104C64] uppercase text-[11px] tracking-wider">
+                <th class="py-2.5 px-3">App ID</th>
+                <th class="py-2.5 px-3">Applicant</th>
+                <th class="py-2.5 px-3">Village / Hobli</th>
+                <th class="py-2.5 px-3">Income</th>
+                <th class="py-2.5 px-3">Risk</th>
+                <th class="py-2.5 px-3">Lane</th>
+                <th class="py-2.5 px-3">Status</th>
+                <th class="py-2.5 px-3 text-right">Certificate / Action</th>
+              </tr>
+            </thead>
+            <tbody id="citizen-table-body" class="divide-y divide-[#104C64]/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: FIELD OFFICER MODULE (RI / VA CLEARANCE ONLY)                 -->
+    <!-- ===================================================================== -->
+    <section id="view-field" class="hidden space-y-6">
+      <div class="trust-card-sovereign rounded-[28px] p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono-code uppercase tracking-widest text-[#EAD95A]">RI / VA Clearance • Field Inspection Unit</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">Red-Lane Field Inspection &amp; Ground Endorsement</h2>
+          <p class="text-xs sm:text-sm text-[#D59D80] mt-1">
+            Only Red-lane applications (Risk 71–100) are routed here—avoiding 75% unnecessary field visits across Karnataka.
+          </p>
+        </div>
+        <div class="px-4 py-2.5 rounded-2xl bg-[#B6410F]/35 border border-[#EAD95A]/30 text-right">
+          <div class="text-[10px] font-mono-code uppercase text-[#D59D80]">Pending Spot Checks</div>
+          <div id="field-count" class="font-mono-code text-2xl font-extrabold text-[#EAD95A]">0</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setFieldTab('Pending')" id="field-tab-pending" class="nav-capsule active px-4 py-2 text-xs font-bold">Pending Field Visits</button>
+        <button onclick="setFieldTab('Field Endorsed')" id="field-tab-endorsed" class="nav-capsule px-4 py-2 text-xs font-bold bg-[#FFFDF9] border border-[#104C64]/15">Completed Endorsements</button>
+      </div>
+
+      <div id="field-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: DA SIGNING DESK (DA / TAHSILDAR CLEARANCE ONLY)               -->
+    <!-- ===================================================================== -->
+    <section id="view-signing" class="hidden space-y-6">
+      <div class="trust-card-sandstone rounded-[28px] p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono-code uppercase tracking-widest text-[#B6410F] font-bold">DA Clearance • Deputy Tahsildar &amp; Tahsildar</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#0D1D25] mt-0.5">DA Signing Desk &amp; Cryptographic QR Issuance</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setSigningFilter('ALL')" id="sig-flt-ALL" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#104C64] text-white">All Cases</button>
+          <button onclick="setSigningFilter('Green')" id="sig-flt-Green" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F6F0E6] text-[#104C64]">Green: Fast-Track</button>
+          <button onclick="setSigningFilter('Yellow')" id="sig-flt-Yellow" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F6F0E6] text-[#24120A]">Yellow: Desk Check</button>
+          <button onclick="setSigningFilter('Red')" id="sig-flt-Red" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F6F0E6] text-[#B6410F]">Red / Endorsed</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 trust-card rounded-[28px] p-4 max-h-[710px] flex flex-col gap-3">
+          <input id="signing-search" type="text" oninput="renderSigningList()" placeholder="Search by App ID, Applicant, or Hobli..." class="input-gov w-full px-3.5 py-2 text-xs" />
+          <div id="signing-list" class="space-y-2 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="lg:col-span-7 trust-card rounded-[28px] p-6 space-y-5">
+          <div id="dossier-empty" class="py-20 text-center text-sm text-[#104C64]">
+            Select an application on the left to inspect side-by-side Kutumba, Bhoomi, RCCMS &amp; GIS records.
+          </div>
+
+          <div id="dossier-content" class="hidden space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#104C64]/15 pb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 id="dos-name" class="font-editorial text-2xl font-bold text-[#0D1D25]">Applicant</h3>
+                  <span id="dos-appid" class="font-mono-code text-xs px-2.5 py-0.5 rounded-full bg-[#104C64]/12 text-[#104C64] font-bold">APP-ID</span>
+                </div>
+                <p id="dos-meta" class="text-xs text-[#104C64] mt-1 font-mono-code"></p>
+              </div>
+              <div class="text-right">
+                <div id="dos-queue-badge"></div>
+                <div class="font-mono-code text-xl font-extrabold text-[#B6410F] mt-1">Risk: <span id="dos-score">0</span>/100</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#104C64] mb-2">Authoritative State Registry Cross-Check</div>
+              <div class="overflow-x-auto rounded-2xl border border-[#104C64]/15">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-[#0D1D25] text-[#EAD95A]">
+                    <tr>
+                      <th class="py-2.5 px-3">Registry</th>
+                      <th class="py-2.5 px-3">Citizen Claim</th>
+                      <th class="py-2.5 px-3">State Record</th>
+                      <th class="py-2.5 px-3">Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dos-registry-rows" class="divide-y divide-[#104C64]/10 bg-[#FAF5EE]"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-[#FAF5EE] border border-[#104C64]/15">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#104C64] mb-2">Explainable Risk Drivers</div>
+                <ul id="dos-reasons" class="space-y-1.5 text-xs text-[#1A1614]"></ul>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#FAF5EE] border border-[#104C64]/15">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#104C64] mb-2">RI / VA Field Endorsement</div>
+                <p id="dos-field-notes" class="text-xs text-[#3A322D] italic"></p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#D59D80]/25 border border-[#C0754D]/35 space-y-3">
+              <label class="block text-xs font-bold text-[#24120A]">DA / Tahsildar Official Remarks (Mandatory on Rejection or Red Override)</label>
+              <input id="dos-remarks" type="text" placeholder="e.g., Cross-verified against Kutumba & Bhoomi records; digitally approved." class="input-gov w-full px-3.5 py-2 text-xs" />
+              <div class="flex flex-wrap gap-3">
+                <button onclick="submitDecision('Approved')" class="btn-teal flex-1 py-2.5 px-4 text-xs sm:text-sm font-bold">
+                  ✓ Approve &amp; Issue Signed QR Certificate
+                </button>
+                <button onclick="submitDecision('Rejected')" class="px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm bg-[#B6410F] hover:bg-[#8E320A] text-white transition">
+                  ✕ Reject with Reason
+                </button>
+              </div>
+            </div>
+
+            <div id="issued-cert-card" class="hidden p-4 rounded-2xl bg-[#104C64]/10 border border-[#104C64]/30 flex flex-col sm:flex-row items-center gap-4">
+              <div id="issued-qr-wrap" class="w-28 h-28 rounded-xl bg-white p-1.5 border border-[#104C64]/30 shadow-sm flex items-center justify-center overflow-hidden"></div>
+              <div class="flex-1 space-y-1 text-xs">
+                <div class="font-bold text-[#104C64] text-sm">Digitally Signed Certificate Issued</div>
+                <div>Certificate ID: <span id="issued-cert-id" class="font-mono-code font-bold text-[#0D1D25]"></span></div>
+                <div class="break-all text-[#3A322D]">SHA-256 Digest: <span id="issued-hash" class="font-mono-code text-[11px] text-[#B6410F]"></span></div>
+                <button onclick="sendCertToVerifier()" class="btn-rust mt-2 px-4 py-1.5 text-xs font-bold">
+                  Test in Public QR Verifier &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: OVERSIGHT & BENCHMARK (AC / DC CLEARANCE ONLY)                -->
+    <!-- ===================================================================== -->
+    <section id="view-oversight" class="hidden space-y-6">
+      <div class="trust-card-sovereign rounded-[28px] p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono-code uppercase tracking-widest text-[#EAD95A]">AC / DC Clearance • District Executive Command</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white mt-1">Oversight Metrics, Sakala SLA &amp; Quantitative Benchmark</h2>
+        </div>
+        <button onclick="loadOversightAndBenchmark()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-[#EAD95A] transition">
+          Refresh Live Telemetry
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+        <div class="trust-card rounded-3xl p-4">
+          <div class="text-xs font-semibold text-[#104C64]">Total Applications</div>
+          <div id="kpi-total" class="font-mono-code text-3xl font-extrabold text-[#0D1D25] mt-1">100</div>
+        </div>
+        <div class="trust-card rounded-3xl p-4 border-l-4 border-l-[#104C64]">
+          <div class="text-xs font-semibold text-[#104C64]">Green Fast-Track</div>
+          <div id="kpi-green" class="font-mono-code text-3xl font-extrabold text-[#104C64] mt-1">50%</div>
+        </div>
+        <div class="trust-card rounded-3xl p-4 border-l-4 border-l-[#C0754D]">
+          <div class="text-xs font-semibold text-[#C0754D]">Yellow Desk Check</div>
+          <div id="kpi-yellow" class="font-mono-code text-3xl font-extrabold text-[#C0754D] mt-1">25%</div>
+        </div>
+        <div class="trust-card rounded-3xl p-4 border-l-4 border-l-[#B6410F]">
+          <div class="text-xs font-semibold text-[#B6410F]">Red Field Visit</div>
+          <div id="kpi-red" class="font-mono-code text-3xl font-extrabold text-[#B6410F] mt-1">25%</div>
+        </div>
+        <div class="trust-card-sandstone rounded-3xl p-4">
+          <div class="text-xs font-semibold text-[#24120A]">Sakala SLA</div>
+          <div id="kpi-sla" class="font-mono-code text-3xl font-extrabold text-[#0D1D25] mt-1">94.2%</div>
+        </div>
+      </div>
+
+      <div class="trust-card rounded-[28px] p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-mono-code uppercase tracking-widest text-[#B6410F] font-bold">Empirical Impact Benchmark</span>
+            <h3 class="font-editorial text-xl font-bold text-[#0D1D25]">100% Manual Baseline vs. Sakshya Risk-Triage</h3>
+          </div>
+          <span class="text-xs font-mono-code px-3 py-1 rounded-full bg-[#F6F0E6] text-[#104C64] font-bold">100 Synthetic Karnataka Cases</span>
+        </div>
+        <div id="benchmark-grid" class="grid grid-cols-1 sm:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 trust-card rounded-[28px] p-6">
+          <h3 class="font-editorial text-lg font-bold text-[#0D1D25] mb-3">Hobli-Wise Jurisdiction Risk &amp; Backlog</h3>
+          <div id="hobli-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="lg:col-span-6 trust-card rounded-[28px] p-6">
+          <h3 class="font-editorial text-lg font-bold text-[#0D1D25] mb-3">Immutable Verification Audit Trail</h3>
+          <div id="audit-feed" class="space-y-2 max-h-80 overflow-y-auto text-xs pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: PUBLIC SIGNED QR VERIFIER (OPEN TO ALL ROLES & PUBLIC)        -->
+    <!-- ===================================================================== -->
+    <section id="view-verifier" class="hidden space-y-6">
+      <div class="max-w-3xl mx-auto trust-card rounded-[32px] p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#104C64]/15 pb-4">
+          <div>
+            <span class="text-[11px] font-mono-code uppercase tracking-widest text-[#104C64] font-bold">Open Public Trust Endpoint</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-[#0D1D25] mt-0.5">Signed QR &amp; SHA-256 Certificate Verifier</h2>
+            <p class="text-xs sm:text-sm text-[#3A322D] mt-1">
+              Paste the JSON decoded from an issued Sakshya QR seal to verify its canonical SHA-256 digest and Karnataka Revenue HMAC signature against the ledger.
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-[#104C64]/12 text-[#104C64] text-[11px] font-mono-code font-bold">ZERO LOGIN REQUIRED</span>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <label class="text-xs font-bold text-[#0D1D25]">Certificate QR JSON Payload</label>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="loadSampleSignedQr()" class="text-xs font-bold text-[#104C64] hover:text-[#0D1D25] underline">
+                Load Sample Issued QR
+              </button>
+              <button type="button" onclick="simulateTamperAttack()" class="text-xs font-bold text-[#B6410F] hover:text-[#24120A] underline">
+                Simulate +Rs. 1 Tamper Attack
+              </button>
+            </div>
+          </div>
+          <textarea id="qr-input" rows="7" class="input-gov w-full p-4 text-xs font-mono-code" placeholder='{"cert_id": "CERT-KA-...", "app_id": "...", "applicant_name": "...", "verified_income": 110000, "hobli": "Kengeri", "payload_hash": "...", "signature": "..."}'></textarea>
+        </div>
+
+        <button onclick="verifyQrNow()" class="btn-rust w-full py-3.5 font-bold text-sm">
+          Verify Cryptographic Digest &amp; Signature
+        </button>
+
+        <div id="qr-verify-result" class="hidden p-4 rounded-2xl border text-xs sm:text-sm space-y-1.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Citizen Certificate QR Modal -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-[#0D1D25]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="trust-card rounded-[28px] max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#104C64]/15 pb-3">
+        <div>
+          <div class="text-[10px] font-mono-code uppercase text-[#104C64] font-bold">Karnataka Revenue Digital Seal</div>
+          <h3 class="font-editorial text-xl font-bold text-[#0D1D25]">Issued Income Certificate QR</h3>
+        </div>
+        <button onclick="closeCertModal()" class="w-8 h-8 rounded-full bg-[#F6F0E6] text-[#0D1D25] font-bold">✕</button>
+      </div>
+      <div class="flex flex-col items-center gap-3 py-2">
+        <div id="modal-qr-wrap" class="w-40 h-40 rounded-2xl border border-[#104C64]/20 bg-white p-2 shadow-sm flex items-center justify-center overflow-hidden"></div>
+        <div id="modal-cert-id" class="font-mono-code text-sm font-bold text-[#104C64]"></div>
+        <div id="modal-cert-meta" class="text-xs text-[#3A322D] text-center"></div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="verifyModalCert()" class="btn-rust flex-1 py-2.5 text-xs font-bold">Open in Public QR Verifier &rarr;</button>
+        <button onclick="closeCertModal()" class="btn-sand px-4 py-2.5 text-xs font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-7 mt-10 border-t border-[#104C64]/15 flex flex-wrap items-center justify-between gap-3 text-xs text-[#104C64]">
+    <div>
+      <span class="font-editorial font-bold text-[#0D1D25]">SAKSHYA (ಸಾಕ್ಷ್ಯ)</span> • Dept. of CSE (Data Science) • Guided by <span class="text-[#0D1D25] font-semibold">Dr. Sarojini Y</span>
+    </div>
+    <div>
+      Team: Bhuvana Chandra Gowda G • Chinmayi H Hosakote • Jigisha Singh • Poornashree R
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = (window.location.protocol === "file:" || !["8000", "8080"].includes(window.location.port))
+      ? "http://localhost:8000"
+      : window.location.origin;
+
+    const TOKEN_STORAGE_KEY = "sakshya_auth_token_v3";
+    const SANDBOX_USERS_KEY = "sakshya_sandbox_users_v3";
+    const SANDBOX_APPS_KEY = "sakshya_sandbox_apps_v3";
+
+    let apiOnline = false;
+    let authToken = localStorage.getItem(TOKEN_STORAGE_KEY) || null;
+    let currentUser = null;
+    let authMode = "signup";
+    let selectedRole = "citizen";
+    let currentView = "auth";
+
+    let allApps = [];
+    let fieldStatusTab = "Pending";
+    let signingFilter = "ALL";
+    let selectedAppId = null;
+    let lastIssuedCertPayload = null;
+    let modalCertPayload = null;
+    let activePresetKey = "green";
+
+    const ROLE_META = {
+      citizen: {
+        label: "Citizen",
+        defaultView: "citizen",
+        allowed: ["citizen", "verifier"],
+        blockedText: "DA Desk, RI/VA, AC/DC",
+        permittedText: "Citizen Portal + QR Verifier",
+        cadres: []
+      },
+      ri_va: {
+        label: "RI / VA",
+        defaultView: "field",
+        allowed: ["field", "verifier"],
+        blockedText: "DA Signing Desk, AC/DC",
+        permittedText: "RI/VA Field Queue + QR Verifier",
+        cadres: ["Village Accountant (VA)", "Revenue Inspector (RI)"]
+      },
+      da: {
+        label: "DA (Tahsildar)",
+        defaultView: "signing",
+        allowed: ["signing", "verifier"],
+        blockedText: "AC/DC Oversight, Field Queue",
+        permittedText: "DA Signing Desk + QR Verifier",
+        cadres: ["Deputy Tahsildar (DT)", "Tahsildar (Grade-1)"]
+      },
+      oversight: {
+        label: "AC / DC",
+        defaultView: "oversight",
+        allowed: ["oversight", "verifier"],
+        blockedText: "Citizen Apply, DA Signing",
+        permittedText: "AC/DC Oversight + QR Verifier",
+        cadres: ["Assistant Commissioner (AC)", "Deputy Commissioner (DC)"]
+      }
+    };
+
+    const PILOT_KEYS = {
+      ri_va: "REV-RIVA-2026",
+      da: "REV-DA-2026",
+      oversight: "REV-DC-2026"
+    };
+
+    const DEFAULT_USERS = [
+      {
+        username: "manjula.citizen",
+        password: "Citizen@2026",
+        full_name: "Manjula Naik",
+        role: "citizen",
+        role_label: "Citizen",
+        badge: "CITIZEN • KENGERI",
+        hobli: "Kengeri",
+        kutumba_id: "KTB-2026-1001",
+        allowed_views: ["citizen", "verifier"]
+      },
+      {
+        username: "riva.kengeri",
+        password: "Field@2026",
+        full_name: "Ramesh Hegde",
+        role: "ri_va",
+        role_label: "RI / VA",
+        badge: "RI/VA • KENGERI",
+        hobli: "Kengeri",
+        employee_id: "KA-REV-2104",
+        allowed_views: ["field", "verifier"]
+      },
+      {
+        username: "da.tahsildar",
+        password: "Desk@2026",
+        full_name: "Smt. Kavitha Rao",
+        role: "da",
+        role_label: "DA (Tahsildar)",
+        badge: "DA SIGNING • TAHSILDAR",
+        hobli: "Kengeri",
+        employee_id: "KA-REV-1088",
+        allowed_views: ["signing", "verifier"]
+      },
+      {
+        username: "dc.oversight",
+        password: "Oversight@2026",
+        full_name: "Dr. Harish Murthy",
+        role: "oversight",
+        role_label: "AC / DC",
+        badge: "AC/DC • DISTRICT COMMAND",
+        hobli: "All Hoblis",
+        employee_id: "KA-IAS-0412",
+        allowed_views: ["oversight", "verifier"]
+      }
+    ];
+
+    const PRESETS = {
+      green: {
+        applicant_name: "Manjula Naik",
+        kutumba_id: "KTB-2026-1001",
+        survey_no: "41/2",
+        village: "Kengeri",
+        hobli: "Kengeri",
+        declared_income: 110000,
+        sample: "01_GREEN_clean_manjula.png"
+      },
+      yellow_blur: {
+        applicant_name: "Rekha Bhat",
+        kutumba_id: "KTB-2026-1003",
+        survey_no: "43/4",
+        village: "Yelahanka",
+        hobli: "Yelahanka",
+        declared_income: 42000,
+        sample: "03_YELLOW_blurry_rekha.png"
+      },
+      yellow_spell: {
+        applicant_name: "Kiran P. Gowdaa",
+        kutumba_id: "KTB-2026-1004",
+        survey_no: "44/1",
+        village: "Jakkur",
+        hobli: "Yelahanka",
+        declared_income: 110000,
+        sample: "04_YELLOW_spelling_kiran.png"
+      },
+      red_income: {
+        applicant_name: "Ramesh Rao",
+        kutumba_id: "KTB-2026-1005",
+        survey_no: "45/2",
+        village: "Bidadi",
+        hobli: "Bidadi",
+        declared_income: 36000,
+        sample: "05_RED_tampered_income_ramesh.png"
+      },
+      red_rccms: {
+        applicant_name: "Suresh Kulkarni",
+        kutumba_id: "KTB-2026-1006",
+        survey_no: "46/3",
+        village: "Manchanayakanahalli",
+        hobli: "Anekal",
+        declared_income: 55000,
+        sample: "06_RED_rccms_dispute_suresh.png"
+      }
+    };
+
+    function esc(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg, tone = "info") {
+      const bar = document.getElementById("toast-bar");
+      const inner = document.getElementById("toast-inner");
+      const styles = {
+        success: "bg-[#104C64] text-white border border-[#EAD95A]/45",
+        error: "bg-[#B6410F] text-white border border-[#D59D80]/45",
+        info: "bg-[#0D1D25] text-[#F6F0E6] border border-[#D59D80]/35"
+      };
+      inner.className = `rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md ${styles[tone] || styles.info}`;
+      inner.innerHTML = `<span>${esc(msg)}</span><button type="button" onclick="hideToast()" class="text-xs font-bold opacity-80 hover:opacity-100">✕</button>`;
+      bar.classList.remove("hidden");
+    }
+
+    function hideToast() {
+      document.getElementById("toast-bar").classList.add("hidden");
+    }
+
+    function showBoundaryInfo() {
+      showToast("RBAC Firewall Active: Citizens have zero access to RI/VA, DA Signing Desk, or AC/DC Oversight dashboards.", "info");
+    }
+
+    function scrollToAuthCard() {
+      navigateTo("auth");
+      setTimeout(() => {
+        document.getElementById("auth-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    }
+
+    /* -----------------------------------------------------------------------
+       INTERACTIVE LANDING PAGE TRIAGE SIMULATOR
+       ----------------------------------------------------------------------- */
+    function setSimScore(rawVal) {
+      const score = Math.max(0, Math.min(100, Number(rawVal) || 0));
+      document.getElementById("sim-slider").value = score;
+      document.getElementById("sim-score-pill").textContent = `${score} / 100`;
+
+      const badge = document.getElementById("sim-lane-badge");
+      const title = document.getElementById("sim-title");
+      const desc = document.getElementById("sim-desc");
+      const owner = document.getElementById("sim-owner");
+
+      if (score <= 30) {
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#104C64]/15 text-[#104C64]";
+        badge.textContent = "Green: Fast-Track Approval (0–30)";
+        title.textContent = "Routed Directly to DA Signing Desk";
+        desc.textContent = "Kutumba income, Bhoomi RTC, and GIS Hobli boundaries match 100%. Zero field visit needed; Tahsildar signs and issues a tamper-proof QR certificate.";
+        owner.textContent = "Handler: DA Desk";
+      } else if (score <= 70) {
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#D59D80]/45 text-[#24120A]";
+        badge.textContent = "Yellow: Desk Check (31–70)";
+        title.textContent = "Confidence-Gated Review (No False Fraud Flag)";
+        desc.textContent = "Low Kannada OCR clarity or minor spelling variance detected. Routed to Desk Check so an officer inspects only the highlighted field without penalizing the citizen.";
+        owner.textContent = "Handler: DA Desk Check";
+      } else {
+        badge.className = "inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#B6410F]/18 text-[#B6410F]";
+        badge.textContent = "Red: Mandatory Field Visit (71–100)";
+        title.textContent = "Dispatched to VA / RI Ground Inspection";
+        desc.textContent = "High ELA pixel tamper spike, Kutumba income mismatch, or active RCCMS dispute flagged. Requires physical spot verification and RI endorsement before DA review.";
+        owner.textContent = "Handler: RI / VA Field";
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       LOCAL SANDBOX DATA HELPERS (FALLBACK WHEN FASTAPI IS NOT RUNNING)
+       ----------------------------------------------------------------------- */
+    function getSandboxUsers() {
+      const saved = JSON.parse(localStorage.getItem(SANDBOX_USERS_KEY) || "[]");
+      return [...DEFAULT_USERS, ...saved];
+    }
+
+    function saveSandboxUser(userObj) {
+      const saved = JSON.parse(localStorage.getItem(SANDBOX_USERS_KEY) || "[]");
+      saved.push(userObj);
+      localStorage.setItem(SANDBOX_USERS_KEY, JSON.stringify(saved));
+    }
+
+    function getSandboxApps() {
+      const existing = localStorage.getItem(SANDBOX_APPS_KEY);
+      if (existing) return JSON.parse(existing);
+      const seeded = [
+        {
+          app_id: "APP-2026-001",
+          owner_username: "manjula.citizen",
+          applicant_name: "Manjula Naik",
+          kutumba_id: "KTB-2026-1001",
+          survey_no: "41/2",
+          village: "Kengeri",
+          hobli: "Kengeri",
+          declared_income: 110000,
+          ocr_confidence: 0.96,
+          tamper_score: 7.5,
+          risk_score: 12,
+          queue: "Green: Fast-track",
+          status: "Pending",
+          reason_codes: ["All fields match Bhoomi, Kutumba & GIS jurisdiction"],
+          xai_contributions: [
+            { feature: "Kutumba Income Match", impact: -16, detail: "Declared income matches Kutumba record" },
+            { feature: "ELA Visual Forensics", impact: -8, detail: "Clean document scan" }
+          ],
+          field_notes: "",
+          officer_remarks: ""
+        },
+        {
+          app_id: "APP-2026-052",
+          owner_username: "citizen.demo",
+          applicant_name: "Rekha Bhat",
+          kutumba_id: "KTB-2026-1003",
+          survey_no: "43/4",
+          village: "Yelahanka",
+          hobli: "Yelahanka",
+          declared_income: 42000,
+          ocr_confidence: 0.64,
+          tamper_score: 18.0,
+          risk_score: 46,
+          queue: "Yellow: Desk check",
+          status: "Pending",
+          reason_codes: ["LOW_OCR_CONFIDENCE (64%): Degraded Kannada scan routed to Desk Check"],
+          xai_contributions: [
+            { feature: "OCR Confidence Gate", impact: +34, detail: "Confidence 0.64 < 0.75 threshold" }
+          ],
+          field_notes: "",
+          officer_remarks: ""
+        },
+        {
+          app_id: "APP-2026-078",
+          owner_username: "citizen.demo",
+          applicant_name: "Ramesh Rao",
+          kutumba_id: "KTB-2026-1005",
+          survey_no: "45/2",
+          village: "Bidadi",
+          hobli: "Bidadi",
+          declared_income: 36000,
+          ocr_confidence: 0.91,
+          tamper_score: 82.4,
+          risk_score: 88,
+          queue: "Red: Field visit",
+          status: "Pending",
+          reason_codes: [
+            "KUTUMBA_INCOME_MISMATCH: Declared Rs. 36,000 vs Kutumba Rs. 90,000",
+            "HIGH_ELA_TAMPER (82.4/100): Localized pixel manipulation near income box"
+          ],
+          xai_contributions: [
+            { feature: "Kutumba Income Check", impact: +42, detail: "60% deviation" },
+            { feature: "ELA Visual Tamper Score", impact: +36, detail: "Residual spike 82.4/100" }
+          ],
+          field_notes: "",
+          officer_remarks: ""
+        }
+      ];
+      localStorage.setItem(SANDBOX_APPS_KEY, JSON.stringify(seeded));
+      return seeded;
+    }
+
+    function setSandboxApps(apps) {
+      localStorage.setItem(SANDBOX_APPS_KEY, JSON.stringify(apps));
+    }
+
+    async function computeSha256Hex(str) {
+      const buf = new TextEncoder().encode(str);
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function buildDeterministicQrSvg(seedText) {
+      let h = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        h ^= seedText.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const size = 21;
+      let cells = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inFinder = (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+          let dark = false;
+          if (inFinder) {
+            const lr = r < 7 ? r : r - (size - 7);
+            const lc = c < 7 ? c : c - (size - 7);
+            dark = lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4);
+          } else {
+            h = (h ^ (r * 37 + c * 91)) * 1103515245 + 12345;
+            dark = ((h >>> 16) & 1) === 1;
+          }
+          if (dark) {
+            cells += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0D1D25"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 ${size} ${size}" class="w-full h-full" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#FFFFFF"/>${cells}</svg>`;
+    }
+
+    async function apiFetch(path, options = {}) {
+      const headers = new Headers(options.headers || {});
+      if (authToken) {
+        headers.set("Authorization", `Bearer ${authToken}`);
+      }
+      const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.detail || `Request failed (${res.status})`);
+        err.status = res.status;
+        throw err;
+      }
+      return data;
+    }
+
+    /* -----------------------------------------------------------------------
+       AUTH MODE, ROLE DECK & LIVE PASS PREVIEW
+       ----------------------------------------------------------------------- */
+    function setAuthMode(mode) {
+      authMode = mode;
+      const inBtn = document.getElementById("mode-btn-signin");
+      const upBtn = document.getElementById("mode-btn-signup");
+      document.getElementById("signin-form").classList.toggle("hidden", mode !== "signin");
+      document.getElementById("signup-form").classList.toggle("hidden", mode !== "signup");
+
+      if (mode === "signup") {
+        upBtn.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#B6410F] text-white transition";
+        inBtn.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-[#3A322D] transition";
+      } else {
+        inBtn.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#104C64] text-white transition";
+        upBtn.className = "px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-[#3A322D] transition";
+      }
+    }
+
+    function setSelectedRole(role) {
+      selectedRole = role;
+      ["citizen", "ri_va", "da", "oversight"].forEach(r => {
+        const tab = document.getElementById(`role-tab-${r}`);
+        const deck = document.getElementById(`deck-${r}`);
+        if (r === role) {
+          tab.className = "p-3 rounded-2xl text-xs font-bold border-2 border-[#0D1D25] bg-[#0D1D25] text-white text-left transition shadow-sm";
+          deck?.classList.add("pill-active");
+        } else {
+          tab.className = "p-3 rounded-2xl text-xs font-bold border border-[#104C64]/20 bg-[#FAF5EE] text-[#1A1614] text-left transition";
+          deck?.classList.remove("pill-active");
+        }
+      });
+
+      document.getElementById("signin-role-label").textContent = ROLE_META[role].label;
+
+      const isOfficer = role !== "citizen";
+      document.getElementById("citizen-signup-block").classList.toggle("hidden", isOfficer);
+      document.getElementById("officer-signup-block").classList.toggle("hidden", !isOfficer);
+      document.getElementById("reg-employee-id").required = isOfficer;
+      document.getElementById("reg-dept-key").required = isOfficer;
+
+      if (isOfficer) {
+        const cadreSel = document.getElementById("reg-cadre");
+        cadreSel.innerHTML = ROLE_META[role].cadres.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        const keyHints = {
+          ri_va: "Field Nodal Key (Pilot: REV-RIVA-2026) *",
+          da: "Signing Desk Key (Pilot: REV-DA-2026) *",
+          oversight: "District Command Key (Pilot: REV-DC-2026) *"
+        };
+        document.getElementById("reg-token-label").textContent = keyHints[role];
+      }
+
+      const banner = document.getElementById("signup-role-banner");
+      const bannerTexts = {
+        citizen: `<strong class="text-[#EAD95A]">Citizen Self-Registration:</strong> Instant onboarding with Kutumba ID linking. Citizens can apply &amp; download signed QR certificates, and are strictly blocked from officer dashboards.`,
+        ri_va: `<strong class="text-[#EAD95A]">RI / VA Field Officer Onboarding:</strong> Grants access exclusively to the Red-lane Field Inspection Queue. Requires Karnataka HRMS ID and nodal authorization key.`,
+        da: `<strong class="text-[#EAD95A]">DA / Tahsildar Signing Authority Onboarding:</strong> Grants access exclusively to the Signing Desk for registry reconciliation and cryptographic QR issuance.`,
+        oversight: `<strong class="text-[#EAD95A]">AC / DC Executive Oversight Onboarding:</strong> Grants access exclusively to Hobli Sakala SLA heatmaps, empirical benchmarks, and immutable audit logs.`
+      };
+      banner.innerHTML = bannerTexts[role];
+      updateLivePassPreview();
+    }
+
+    function updateLivePassPreview() {
+      const meta = ROLE_META[selectedRole];
+      const nameVal = document.getElementById("reg-fullname")?.value.trim() || (selectedRole === "citizen" ? "New Citizen Applicant" : "New Revenue Officer");
+      const userVal = document.getElementById("reg-username")?.value.trim() || "username";
+      const hobliVal = selectedRole === "citizen"
+        ? (document.getElementById("reg-cit-hobli")?.value || "Kengeri")
+        : (document.getElementById("reg-off-hobli")?.value || "Kengeri");
+
+      const badgeMap = {
+        citizen: "CITIZEN PASS",
+        ri_va: "RI/VA WARRANT",
+        da: "DA SIGNING SEAL",
+        oversight: "AC/DC COMMAND"
+      };
+
+      document.getElementById("pass-clearance-badge").textContent = badgeMap[selectedRole];
+      document.getElementById("pass-holder-name").textContent = nameVal;
+      document.getElementById("pass-holder-sub").textContent = `@${userVal} • ${hobliVal} Hobli`;
+      document.getElementById("pass-allowed").textContent = meta.permittedText;
+      document.getElementById("pass-blocked").textContent = meta.blockedText;
+    }
+
+    function selectRoleGateway(role) {
+      setSelectedRole(role);
+      setAuthMode("signup");
+      document.getElementById("auth-card").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function handleSignIn(e) {
+      e.preventDefault();
+      hideToast();
+      const username = document.getElementById("login-username").value.trim();
+      const password = document.getElementById("login-password").value;
+      const enforceGate = document.getElementById("enforce-expected-role").checked;
+
+      if (apiOnline) {
+        try {
+          const res = await apiFetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username,
+              password,
+              expected_role: enforceGate ? selectedRole : null
+            })
+          });
+          completeAuthentication(res.token, res.user, `Signed in as ${res.user.full_name} (${res.user.role_label})`);
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+        return;
+      }
+
+      // Local Demo Sandbox Auth
+      const found = getSandboxUsers().find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+      if (!found) {
+        showToast("Invalid credentials. Try one of the 1-click Pilot Accounts or create a new role account.", "error");
+        return;
+      }
+      if (enforceGate && found.role !== selectedRole) {
+        showToast(`Role Gate Rejected: '${found.username}' belongs to ${found.role_label}, not ${ROLE_META[selectedRole].label}.`, "error");
+        return;
+      }
+      completeAuthentication(`sandbox:${found.username}`, found, `Signed in as ${found.full_name} (${found.role_label})`);
+    }
+
+    async function handleSignUp(e) {
+      e.preventDefault();
+      hideToast();
+      const isOfficer = selectedRole !== "citizen";
+      const hobli = isOfficer
+        ? document.getElementById("reg-off-hobli").value
+        : document.getElementById("reg-cit-hobli").value;
+
+      const payload = {
+        full_name: document.getElementById("reg-fullname").value.trim(),
+        username: document.getElementById("reg-username").value.trim(),
+        contact: document.getElementById("reg-contact").value.trim(),
+        password: document.getElementById("reg-password").value,
+        role: selectedRole,
+        hobli,
+        kutumba_id: document.getElementById("reg-kutumba").value.trim(),
+        employee_id: document.getElementById("reg-employee-id").value.trim(),
+        dept_key: document.getElementById("reg-dept-key").value.trim(),
+        cadre: isOfficer ? document.getElementById("reg-cadre").value : "Citizen"
+      };
+
+      if (apiOnline) {
+        try {
+          const res = await apiFetch("/api/auth/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          completeAuthentication(res.token, res.user, `Account created! Welcome, ${res.user.full_name} (${res.user.badge}).`);
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+        return;
+      }
+
+      // Local Demo Sandbox Registration
+      if (isOfficer) {
+        const expectedKey = PILOT_KEYS[selectedRole];
+        if (payload.dept_key !== expectedKey) {
+          showToast(`Invalid Department Authorization Key for ${ROLE_META[selectedRole].label}. Expected pilot key: ${expectedKey}`, "error");
+          return;
+        }
+      }
+      const existing = getSandboxUsers().some(u => u.username.toLowerCase() === payload.username.toLowerCase());
+      if (existing) {
+        showToast(`Username '${payload.username}' is already registered.`, "error");
+        return;
+      }
+      const newUser = {
+        username: payload.username,
+        password: payload.password,
+        full_name: payload.full_name,
+        role: selectedRole,
+        role_label: ROLE_META[selectedRole].label,
+        badge: `${ROLE_META[selectedRole].label.toUpperCase()} • ${hobli.toUpperCase()}`,
+        hobli,
+        kutumba_id: payload.kutumba_id,
+        employee_id: payload.employee_id,
+        allowed_views: ROLE_META[selectedRole].allowed
+      };
+      saveSandboxUser(newUser);
+      completeAuthentication(`sandbox:${newUser.username}`, newUser, `Role account created! Welcome, ${newUser.full_name} (${newUser.badge}).`);
+    }
+
+    async function quickDemoLogin(role, username, password) {
+      setAuthMode("signin");
+      setSelectedRole(role);
+      document.getElementById("login-username").value = username;
+      document.getElementById("login-password").value = password;
+
+      if (apiOnline) {
+        try {
+          const res = await apiFetch("/api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password, expected_role: role })
+          });
+          completeAuthentication(res.token, res.user, `Demo session active: ${res.user.full_name} (${res.user.badge})`);
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+        return;
+      }
+
+      const found = getSandboxUsers().find(u => u.username === username);
+      if (found) {
+        completeAuthentication(`sandbox:${found.username}`, found, `Sandbox session active: ${found.full_name} (${found.badge})`);
+      }
+    }
+
+    function completeAuthentication(token, user, message) {
+      authToken = token;
+      currentUser = user;
+      localStorage.setItem(TOKEN_STORAGE_KEY, token);
+      updateHeaderForUser();
+      showToast(message, "success");
+      const defaultView = ROLE_META[user.role]?.defaultView || "auth";
+      navigateTo(defaultView);
+    }
+
+    async function logoutUser() {
+      if (authToken && apiOnline && !authToken.startsWith("sandbox:")) {
+        try {
+          await apiFetch("/api/auth/logout", { method: "POST" });
+        } catch (_) {}
+      }
+      authToken = null;
+      currentUser = null;
+      allApps = [];
+      selectedAppId = null;
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      updateHeaderForUser();
+      navigateTo("auth");
+      showToast("Signed out safely. Session token revoked.", "info");
+    }
+
+    /* -----------------------------------------------------------------------
+       STRICT FRONTEND ROUTER & CLEARANCE GUARD
+       ----------------------------------------------------------------------- */
+    function updateHeaderForUser() {
+      const nav = document.getElementById("role-nav");
+      const pill = document.getElementById("user-pill");
+      const guestBtn = document.getElementById("guest-signin-btn");
+
+      if (!currentUser) {
+        pill.classList.add("hidden");
+        pill.classList.remove("flex");
+        guestBtn.classList.remove("hidden");
+        nav.innerHTML = `
+          <button onclick="navigateTo('auth')" id="nav-auth" class="nav-capsule px-4 py-1.5 text-xs font-bold">Heritage Gateway</button>
+          <button onclick="navigateTo('verifier')" id="nav-verifier" class="nav-capsule px-4 py-1.5 text-xs font-bold">Public QR Verifier</button>
+        `;
+        return;
+      }
+
+      pill.classList.remove("hidden");
+      pill.classList.add("flex");
+      guestBtn.classList.add("hidden");
+      document.getElementById("user-pill-name").textContent = currentUser.full_name;
+      document.getElementById("user-pill-role").textContent = currentUser.badge;
+
+      const roleNavItems = {
+        citizen: [
+          { id: "citizen", label: "Citizen Apply & Tracker" },
+          { id: "verifier", label: "Public QR Verifier" }
+        ],
+        ri_va: [
+          { id: "field", label: "RI / VA Field Queue" },
+          { id: "verifier", label: "Public QR Verifier" }
+        ],
+        da: [
+          { id: "signing", label: "DA Signing Desk" },
+          { id: "verifier", label: "Public QR Verifier" }
+        ],
+        oversight: [
+          { id: "oversight", label: "AC / DC Oversight & Benchmark" },
+          { id: "verifier", label: "Public QR Verifier" }
+        ]
+      };
+
+      const items = roleNavItems[currentUser.role] || [];
+      nav.innerHTML = items.map(item =>
+        `<button onclick="navigateTo('${item.id}')" id="nav-${item.id}" class="nav-capsule px-4 py-1.5 text-xs font-bold">${item.label}</button>`
+      ).join("");
+    }
+
+    function isViewAllowed(view) {
+      if (view === "verifier") return true;
+      if (!currentUser) return view === "auth";
+      return (currentUser.allowed_views || ROLE_META[currentUser.role]?.allowed || []).includes(view);
+    }
+
+    function navigateTo(view, updateHash = true) {
+      const allViews = ["auth", "forbidden", "citizen", "field", "signing", "oversight", "verifier"];
+      if (!isViewAllowed(view)) {
+        const targetLabel = {
+          citizen: "Citizen Portal",
+          field: "RI / VA Field Officer Dashboard",
+          signing: "DA Signing Desk (Tahsildar)",
+          oversight: "AC / DC District Oversight Dashboard"
+        }[view] || "this restricted workspace";
+
+        allViews.forEach(v => document.getElementById(`view-${v}`).classList.toggle("hidden", v !== "forbidden"));
+        const msg = currentUser
+          ? `Your account '${currentUser.username}' holds ${currentUser.badge} clearance and is strictly prohibited from accessing ${targetLabel}.`
+          : `You must sign in with authorized government credentials to access ${targetLabel}.`;
+        document.getElementById("forbidden-msg").textContent = msg;
+        currentView = "forbidden";
+        return;
+      }
+
+      currentView = view;
+      allViews.forEach(v => document.getElementById(`view-${v}`).classList.toggle("hidden", v !== view));
+      document.querySelectorAll("#role-nav .nav-capsule").forEach(btn => {
+        btn.classList.toggle("active", btn.id === `nav-${view}`);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, "", `#${view}`);
+      }
+
+      if (view === "citizen") loadCitizenApps();
+      if (view === "field") loadFieldApps();
+      if (view === "signing") loadSigningApps();
+      if (view === "oversight") loadOversightAndBenchmark();
+    }
+
+    function goHome() {
+      if (!currentUser) {
+        navigateTo("auth");
+      } else {
+        navigateTo(ROLE_META[currentUser.role]?.defaultView || "auth");
+      }
+    }
+
+    window.addEventListener("hashchange", () => {
+      const target = window.location.hash.replace("#", "").trim();
+      if (target) navigateTo(target, false);
+    });
+
+    /* -----------------------------------------------------------------------
+       BOOT & BACKEND DETECTION
+       ----------------------------------------------------------------------- */
+    async function boot() {
+      setSelectedRole("citizen");
+      setAuthMode("signup");
+      updateHeaderForUser();
+
+      try {
+        await fetch(`${API_BASE}/`);
+        apiOnline = true;
+        document.getElementById("api-dot").className = "w-2 h-2 rounded-full bg-emerald-500";
+        document.getElementById("api-label").textContent = "FastAPI Online";
+      } catch (_) {
+        apiOnline = false;
+        document.getElementById("api-dot").className = "w-2 h-2 rounded-full bg-[#EAD95A]";
+        document.getElementById("api-label").textContent = "Interactive Sandbox";
+      }
+
+      if (authToken) {
+        if (apiOnline && !authToken.startsWith("sandbox:")) {
+          try {
+            const me = await apiFetch("/api/auth/me");
+            currentUser = me.user;
+            updateHeaderForUser();
+          } catch (_) {
+            authToken = null;
+            currentUser = null;
+            localStorage.removeItem(TOKEN_STORAGE_KEY);
+            updateHeaderForUser();
+          }
+        } else if (authToken.startsWith("sandbox:")) {
+          const uname = authToken.replace("sandbox:", "");
+          const found = getSandboxUsers().find(u => u.username === uname);
+          if (found) {
+            currentUser = found;
+            updateHeaderForUser();
+          }
+        }
+      }
+
+      const initialHash = window.location.hash.replace("#", "").trim();
+      if (initialHash) {
+        navigateTo(initialHash, false);
+      } else {
+        goHome();
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       CITIZEN PORTAL
+       ----------------------------------------------------------------------- */
+    function loadPreset(key) {
+      activePresetKey = key;
+      const p = PRESETS[key];
+      document.getElementById("f-name").value = p.applicant_name;
+      document.getElementById("f-kutumba").value = p.kutumba_id;
+      document.getElementById("f-survey").value = p.survey_no;
+      document.getElementById("f-village").value = p.village;
+      document.getElementById("f-hobli").value = p.hobli;
+      document.getElementById("f-income").value = p.declared_income;
+      document.getElementById("attach-sample-btn").textContent = `Attach ${p.sample}`;
+    }
+
+    async function attachCurrentPresetSample() {
+      const p = PRESETS[activePresetKey] || PRESETS.green;
+      if (!apiOnline) {
+        showToast(`Simulated sample enclosure '${p.sample}' attached for sandbox triage!`, "info");
+        document.getElementById("file-preview-name").textContent = p.sample;
+        document.getElementById("file-preview-img").src = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='80'><rect width='120' height='80' fill='#0D1D25'/><text x='10' y='35' fill='#EAD95A' font-size='10' font-family='monospace'>FORM-C SCAN</text><text x='10' y='52' fill='#D59D80' font-size='8' font-family='monospace'>${p.kutumba_id}</text></svg>`);
+        document.getElementById("file-preview-box").classList.remove("hidden");
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/static/samples/${p.sample}`);
+        if (!res.ok) throw new Error("Sample scan not found");
+        const blob = await res.blob();
+        const file = new File([blob], p.sample, { type: "image/png" });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        const input = document.getElementById("f-file");
+        input.files = dt.files;
+        previewSelectedFile(file);
+        showToast(`Attached sample certificate '${p.sample}' for forensic extraction.`, "info");
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function previewSelectedFile(file) {
+      const box = document.getElementById("file-preview-box");
+      if (!file) {
+        box.classList.add("hidden");
+        return;
+      }
+      document.getElementById("file-preview-name").textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById("file-preview-img").src = ev.target.result;
+        box.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearAttachedFile() {
+      document.getElementById("f-file").value = "";
+      document.getElementById("file-preview-box").classList.add("hidden");
+    }
+
+    async function submitApplication(e) {
+      e.preventDefault();
+      const applicant_name = document.getElementById("f-name").value.trim();
+      const kutumba_id = document.getElementById("f-kutumba").value.trim();
+      const survey_no = document.getElementById("f-survey").value.trim();
+      const village = document.getElementById("f-village").value.trim();
+      const hobli = document.getElementById("f-hobli").value;
+      const declared_income = Number(document.getElementById("f-income").value);
+
+      if (apiOnline) {
+        const fd = new FormData();
+        fd.append("applicant_name", applicant_name);
+        fd.append("kutumba_id", kutumba_id);
+        fd.append("survey_no", survey_no);
+        fd.append("village", village);
+        fd.append("hobli", hobli);
+        fd.append("declared_income", declared_income);
+        const fileInput = document.getElementById("f-file");
+        if (fileInput.files && fileInput.files[0]) {
+          fd.append("file", fileInput.files[0]);
+        }
+
+        try {
+          const data = await apiFetch("/api/apply", { method: "POST", body: fd });
+          renderTriageResult(data);
+          showToast(`Application ${data.app_id} analyzed & routed to ${data.queue}.`, "success");
+          await loadCitizenApps();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+        return;
+      }
+
+      // Local Sandbox Evaluation
+      const isBlur = activePresetKey === "yellow_blur";
+      const isSpell = activePresetKey === "yellow_spell";
+      const isTamper = activePresetKey === "red_income" || declared_income < 40000;
+      const isDispute = activePresetKey === "red_rccms" || survey_no === "46/3";
+
+      let risk_score = 10;
+      let ocr_confidence = 0.96;
+      let tamper_score = 9.0;
+      const reasons = [];
+      const xai = [];
+
+      if (isBlur) {
+        risk_score = 44;
+        ocr_confidence = 0.63;
+        reasons.push("LOW_OCR_CONFIDENCE (63%): Routed to Desk Check instead of fraud penalty");
+        xai.push({ feature: "OCR Confidence Gate", impact: +34, detail: "Confidence 0.63 < 0.75" });
+      }
+      if (isSpell) {
+        risk_score = 38;
+        reasons.push("NAME_VARIANCE (79% match): Minor Kannada-English transliteration difference");
+        xai.push({ feature: "Fuzzy Name Match", impact: +24, detail: "79% similarity" });
+      }
+      if (isTamper) {
+        risk_score = 86;
+        tamper_score = 81.5;
+        reasons.push(`KUTUMBA_INCOME_MISMATCH: Declared Rs. ${declared_income.toLocaleString()} vs Kutumba Rs. 90,000`);
+        reasons.push("HIGH_ELA_TAMPER (81.5/100): Localized pixel residual anomaly detected");
+        xai.push({ feature: "Kutumba Income Check", impact: +42, detail: "Income deviation" });
+        xai.push({ feature: "ELA Visual Tamper Score", impact: +36, detail: "Residual spike 81.5/100" });
+      }
+      if (isDispute) {
+        risk_score = 91;
+        reasons.push(`ACTIVE_RCCMS_DISPUTE (RCCMS-2026-01): Boundary & Tenancy Dispute on Survey ${survey_no}`);
+        xai.push({ feature: "RCCMS Court Dispute", impact: +48, detail: "Active court dispute" });
+      }
+      if (!reasons.length) {
+        reasons.push("All document fields match Bhoomi, Kutumba, RCCMS & GIS jurisdiction");
+        xai.push({ feature: "Kutumba Income Match", impact: -14, detail: "Income within tolerance" });
+        xai.push({ feature: "ELA Visual Forensics", impact: -6, detail: "Clean ELA profile (9/100)" });
+      }
+
+      const queue = risk_score <= 30 ? "Green: Fast-track" : risk_score <= 70 ? "Yellow: Desk check" : "Red: Field visit";
+      const app_id = `APP-2026-${Math.floor(101 + Math.random() * 890)}`;
+      const newApp = {
+        app_id,
+        owner_username: currentUser.username,
+        applicant_name,
+        kutumba_id,
+        survey_no,
+        village,
+        hobli,
+        declared_income,
+        ocr_confidence,
+        tamper_score,
+        risk_score,
+        ml_high_risk_prob: Number((risk_score / 100).toFixed(2)),
+        queue,
+        status: "Pending",
+        reason_codes: reasons,
+        xai_contributions: xai,
+        field_notes: "",
+        officer_remarks: ""
+      };
+
+      const apps = getSandboxApps();
+      apps.unshift(newApp);
+      setSandboxApps(apps);
+      renderTriageResult(newApp);
+      showToast(`Application ${app_id} analyzed & routed to ${queue}.`, "success");
+      await loadCitizenApps();
+    }
+
+    function renderTriageResult(data) {
+      document.getElementById("triage-placeholder").classList.add("hidden");
+      document.getElementById("triage-result").classList.remove("hidden");
+      document.getElementById("res-appid").textContent = data.app_id;
+      document.getElementById("res-score").textContent = data.risk_score;
+      document.getElementById("res-ocr").textContent = `${Math.round(data.ocr_confidence * 100)}%`;
+      document.getElementById("res-tamper").textContent = `${data.tamper_score}/100`;
+      document.getElementById("res-ml").textContent = data.ml_high_risk_prob ?? "0.04";
+
+      const qEl = document.getElementById("res-queue");
+      qEl.textContent = data.queue;
+      qEl.className = "text-lg font-extrabold mt-0.5 " + (
+        data.queue.startsWith("Green") ? "text-[#EAD95A]" :
+        data.queue.startsWith("Yellow") ? "text-[#D59D80]" : "text-[#FF9E7D]"
+      );
+
+      const xaiBox = document.getElementById("res-xai");
+      xaiBox.innerHTML = (data.xai_contributions || []).map(item => {
+        const pos = item.impact > 0;
+        const width = Math.min(100, Math.max(10, Math.abs(item.impact) * 2));
+        return `
+          <div class="text-xs">
+            <div class="flex justify-between mb-1">
+              <span class="font-semibold text-[#1A1614]">${esc(item.feature)}</span>
+              <span class="font-mono-code font-bold ${pos ? 'text-[#B6410F]' : 'text-[#104C64]'}">${pos ? '+' : ''}${item.impact} pts</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#EFE6D8] overflow-hidden">
+              <div class="h-full rounded-full ${pos ? 'bg-[#B6410F]' : 'bg-[#104C64]'}" style="width:${width}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const rList = document.getElementById("res-reasons");
+      rList.innerHTML = (data.reason_codes || []).map(r =>
+        `<li class="flex items-start gap-2"><span class="text-[#B6410F] font-bold">•</span><span>${esc(r)}</span></li>`
+      ).join("");
+    }
+
+    function queueBadgeHtml(queue) {
+      if (queue.startsWith("Green")) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#104C64]/15 text-[#104C64]">${esc(queue)}</span>`;
+      }
+      if (queue.startsWith("Yellow")) {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#D59D80]/45 text-[#24120A]">${esc(queue)}</span>`;
+      }
+      return `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B6410F]/18 text-[#B6410F]">${esc(queue)}</span>`;
+    }
+
+    async function loadCitizenApps() {
+      if (!currentUser || currentUser.role !== "citizen") return;
+      if (apiOnline) {
+        try {
+          const data = await apiFetch("/api/applications");
+          allApps = data.applications || [];
+        } catch (err) {
+          showToast(err.message, "error");
+          return;
+        }
+      } else {
+        allApps = getSandboxApps().filter(a => a.owner_username === currentUser.username);
+      }
+
+      document.getElementById("cit-stat-count").textContent = allApps.length;
+      const tbody = document.getElementById("citizen-table-body");
+      if (!allApps.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-xs text-[#104C64]">No applications submitted under this Citizen account yet. Submit your first application above!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = allApps.map(app => {
+        const certBtn = app.issued_certificate
+          ? `<button onclick='openCertModal(${JSON.stringify(app.issued_certificate).replace(/'/g, "&#39;")})' class="px-3 py-1 rounded-full bg-[#104C64] text-white text-[11px] font-bold hover:opacity-90">View Signed QR</button>`
+          : `<span class="text-[11px] text-[#104C64] font-mono-code">${app.status === "Rejected" ? esc(app.officer_remarks || "Rejected") : "Under Verification"}</span>`;
+
+        return `
+          <tr class="hover:bg-[#FAF5EE] transition">
+            <td class="py-3 px-3 font-mono-code text-xs font-bold text-[#104C64]">${esc(app.app_id)}</td>
+            <td class="py-3 px-3 font-semibold text-[#0D1D25]">${esc(app.applicant_name)}</td>
+            <td class="py-3 px-3 text-[#3A322D]">${esc(app.village)} / ${esc(app.hobli)}</td>
+            <td class="py-3 px-3 font-mono-code text-xs">Rs. ${Number(app.declared_income).toLocaleString()}</td>
+            <td class="py-3 px-3 font-mono-code font-bold">${app.risk_score}</td>
+            <td class="py-3 px-3">${queueBadgeHtml(app.queue)}</td>
+            <td class="py-3 px-3 text-xs font-bold ${app.status === 'Approved' ? 'text-[#104C64]' : app.status === 'Rejected' ? 'text-[#B6410F]' : 'text-[#C0754D]'}">${esc(app.status)}</td>
+            <td class="py-3 px-3 text-right">${certBtn}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openCertModal(cert) {
+      modalCertPayload = {
+        cert_id: cert.cert_id,
+        app_id: cert.app_id,
+        applicant_name: cert.applicant_name,
+        verified_income: cert.verified_income,
+        hobli: cert.hobli,
+        payload_hash: cert.payload_hash,
+        signature: cert.signature
+      };
+      const wrap = document.getElementById("modal-qr-wrap");
+      if (cert.qr_image_path && apiOnline) {
+        wrap.innerHTML = `<img src="${API_BASE}${esc(cert.qr_image_path)}" alt="Certificate QR" class="w-full h-full object-contain" />`;
+      } else {
+        wrap.innerHTML = buildDeterministicQrSvg(cert.payload_hash || cert.cert_id);
+      }
+      document.getElementById("modal-cert-id").textContent = cert.cert_id;
+      document.getElementById("modal-cert-meta").textContent = `${cert.applicant_name} • Verified Income Rs. ${Number(cert.verified_income).toLocaleString()} • ${cert.hobli} Hobli`;
+      document.getElementById("cert-modal").classList.remove("hidden");
+    }
+
+    function closeCertModal() {
+      document.getElementById("cert-modal").classList.add("hidden");
+    }
+
+    function verifyModalCert() {
+      if (!modalCertPayload) return;
+      closeCertModal();
+      document.getElementById("qr-input").value = JSON.stringify(modalCertPayload, null, 2);
+      navigateTo("verifier");
+      verifyQrNow();
+    }
+
+    /* -----------------------------------------------------------------------
+       RI / VA FIELD OFFICER MODULE
+       ----------------------------------------------------------------------- */
+    function setFieldTab(tab) {
+      fieldStatusTab = tab;
+      document.getElementById("field-tab-pending").className = tab === "Pending"
+        ? "nav-capsule active px-4 py-2 text-xs font-bold"
+        : "nav-capsule px-4 py-2 text-xs font-bold bg-[#FFFDF9] border border-[#104C64]/15";
+      document.getElementById("field-tab-endorsed").className = tab === "Field Endorsed"
+        ? "nav-capsule active px-4 py-2 text-xs font-bold"
+        : "nav-capsule px-4 py-2 text-xs font-bold bg-[#FFFDF9] border border-[#104C64]/15";
+      renderFieldQueue();
+    }
+
+    async function loadFieldApps() {
+      if (!currentUser || currentUser.role !== "ri_va") return;
+      if (apiOnline) {
+        try {
+          const data = await apiFetch("/api/applications");
+          allApps = data.applications || [];
+        } catch (err) {
+          showToast(err.message, "error");
+          return;
+        }
+      } else {
+        allApps = getSandboxApps();
+      }
+      renderFieldQueue();
+    }
+
+    function renderFieldQueue() {
+      const pendingRed = allApps.filter(a => a.queue.startsWith("Red") && a.status === "Pending");
+      document.getElementById("field-count").textContent = pendingRed.length;
+
+      const list = fieldStatusTab === "Pending"
+        ? pendingRed
+        : allApps.filter(a => a.status === "Field Endorsed");
+
+      const grid = document.getElementById("field-cards-grid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-2 trust-card rounded-[28px] p-10 text-center text-sm text-[#104C64]">No applications in the '${esc(fieldStatusTab)}' field queue.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.slice(0, 14).map(app => `
+        <div class="trust-card rounded-[24px] p-5 space-y-3 border-l-4 ${app.status === 'Field Endorsed' ? 'border-l-[#104C64]' : 'border-l-[#B6410F]'}">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="font-mono-code text-xs font-bold text-[#104C64]">${esc(app.app_id)}</span>
+              <h3 class="text-lg font-bold text-[#0D1D25]">${esc(app.applicant_name)}</h3>
+              <p class="text-xs text-[#3A322D]">Survey: <span class="font-mono-code text-[#0D1D25] font-semibold">${esc(app.survey_no)}</span> • ${esc(app.village)} (${esc(app.hobli)} Hobli)</p>
+            </div>
+            <span class="font-mono-code text-sm font-extrabold px-3 py-1 rounded-full ${app.status === 'Field Endorsed' ? 'bg-[#104C64]/15 text-[#104C64]' : 'bg-[#B6410F]/15 text-[#B6410F]'}">
+              Risk ${app.risk_score}
+            </span>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-[#FAF5EE] border border-[#104C64]/12 text-xs space-y-1">
+            ${(app.reason_codes || []).map(r => `<div class="text-[#B6410F] font-medium">⚠ ${esc(r)}</div>`).join("")}
+          </div>
+
+          ${app.status === "Pending" ? `
+            <div class="space-y-2 pt-1">
+              <select id="endorse-type-${esc(app.app_id)}" class="input-gov w-full px-3 py-2 text-xs font-semibold">
+                <option value="Field Verified - Clear">Field Verified - Clear</option>
+                <option value="Discrepancy Confirmed - Hold">Discrepancy Confirmed - Hold</option>
+                <option value="Escalate to Tahsildar Hearing">Escalate to Tahsildar Hearing</option>
+              </select>
+              <div class="flex gap-2">
+                <input id="note-${esc(app.app_id)}" type="text" placeholder="Enter VA/RI spot inspection notes..." class="input-gov flex-1 px-3 py-2 text-xs" />
+                <button onclick="submitFieldEndorse('${esc(app.app_id)}')" class="btn-rust px-4 py-2 text-xs font-bold whitespace-nowrap">
+                  Endorse &amp; Forward
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="p-3 rounded-2xl bg-[#104C64]/12 text-xs text-[#104C64] font-semibold">
+              ✓ ${esc(app.field_notes || "Endorsed and forwarded to DA Signing Desk")}
+            </div>
+          `}
+        </div>
+      `).join("");
+    }
+
+    async function submitFieldEndorse(appId) {
+      const noteEl = document.getElementById(`note-${appId}`);
+      const typeEl = document.getElementById(`endorse-type-${appId}`);
+      const notes = noteEl.value.trim() || "Physical spot inspection completed; boundaries & residence verified.";
+      const endorsement = typeEl ? typeEl.value : "Field Verified - Clear";
+
+      if (apiOnline) {
+        try {
+          await apiFetch(`/api/field-endorse/${appId}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ field_notes: notes, endorsement })
+          });
+          showToast(`Application ${appId} endorsed and routed to DA Signing Desk.`, "success");
+          await loadFieldApps();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+        return;
+      }
+
+      const apps = getSandboxApps();
+      const target = apps.find(a => a.app_id === appId);
+      if (target) {
+        target.status = "Field Endorsed";
+        target.field_notes = `[${endorsement}] ${notes} (by ${currentUser.full_name})`;
+        setSandboxApps(apps);
+      }
+      showToast(`Application ${appId} endorsed and routed to DA Signing Desk.`, "success");
+      await loadFieldApps();
+    }
+
+    /* -----------------------------------------------------------------------
+       DA SIGNING DESK MODULE
+       ----------------------------------------------------------------------- */
+    function setSigningFilter(f) {
+      signingFilter = f;
+      ["ALL", "Green", "Yellow", "Red"].forEach(k => {
+        const el = document.getElementById(`sig-flt-${k}`);
+        if (k === f) {
+          el.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#104C64] text-white";
+        } else {
+          el.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F6F0E6] text-[#3A322D]";
+        }
+      });
+      renderSigningList();
+    }
+
+    async function loadSigningApps() {
+      if (!currentUser || currentUser.role !== "da") return;
+      if (apiOnline) {
+        try {
+          const data = await apiFetch("/api/applications");
+          allApps = data.applications || [];
+        } catch (err) {
+          showToast(err.message, "error");
+          return;
+        }
+      } else {
+        allApps = getSandboxApps();
+      }
+      renderSigningList();
+    }
+
+    function renderSigningList() {
+      const list = document.getElementById("signing-list");
+      const q = (document.getElementById("signing-search")?.value || "").trim().toLowerCase();
+      const filtered = allApps.filter(a => {
+        const queueOk = signingFilter === "ALL" || a.queue.startsWith(signingFilter);
+        const searchOk = !q || a.app_id.toLowerCase().includes(q) || a.applicant_name.toLowerCase().includes(q) || a.hobli.toLowerCase().includes(q);
+        return queueOk && searchOk;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="py-10 text-center text-xs text-[#104C64]">No matching applications found.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.slice(0, 35).map(app => `
+        <button onclick="selectDossier('${esc(app.app_id)}')" class="w-full text-left p-3.5 rounded-2xl border transition ${selectedAppId === app.app_id ? 'bg-[#104C64] text-white border-[#104C64]' : 'bg-[#FAF5EE] border-[#104C64]/15 hover:border-[#B6410F]'}">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-xs font-bold ${selectedAppId === app.app_id ? 'text-[#EAD95A]' : 'text-[#104C64]'}">${esc(app.app_id)}</span>
+            <span class="font-mono-code text-xs font-bold">Risk ${app.risk_score}</span>
+          </div>
+          <div class="font-bold text-sm mt-0.5">${esc(app.applicant_name)}</div>
+          <div class="flex items-center justify-between mt-1.5">
+            <span class="text-[11px] ${selectedAppId === app.app_id ? 'text-[#D59D80]' : 'text-[#3A322D]'}">${esc(app.hobli)} • ${esc(app.status)}</span>
+            ${selectedAppId === app.app_id ? `<span class="text-[10px] font-mono-code px-2 py-0.5 rounded-full bg-white/15">${esc(app.queue)}</span>` : queueBadgeHtml(app.queue)}
+          </div>
+        </button>
+      `).join("");
+    }
+
+    async function selectDossier(appId) {
+      selectedAppId = appId;
+      renderSigningList();
+      document.getElementById("dossier-empty").classList.add("hidden");
+      document.getElementById("dossier-content").classList.remove("hidden");
+      document.getElementById("issued-cert-card").classList.add("hidden");
+
+      let app, regs, cert;
+      if (apiOnline) {
+        try {
+          const data = await apiFetch(`/api/applications/${appId}`);
+          app = data.application;
+          regs = data.registries || {};
+          cert = data.issued_certificate;
+        } catch (err) {
+          showToast(err.message, "error");
+          return;
+        }
+      } else {
+        app = getSandboxApps().find(a => a.app_id === appId);
+        if (!app) return;
+        const isHigh = app.risk_score >= 71;
+        regs = {
+          kutumba: { verified_annual_income: isHigh ? 90000 : app.declared_income },
+          bhoomi: { owner_name: app.applicant_name, land_acres: 1.75 },
+          rccms_dispute: app.survey_no === "46/3" ? { case_id: "RCCMS-2026-01", dispute_type: "Boundary Dispute" } : null,
+          gis_jurisdiction: { village: app.village, hobli: app.hobli }
+        };
+        cert = app.issued_certificate || null;
+      }
+
+      document.getElementById("dos-name").textContent = app.applicant_name;
+      document.getElementById("dos-appid").textContent = app.app_id;
+      document.getElementById("dos-meta").textContent = `Kutumba: ${app.kutumba_id} • Survey: ${app.survey_no} • ${app.village}, ${app.hobli}`;
+      document.getElementById("dos-score").textContent = app.risk_score;
+      document.getElementById("dos-queue-badge").innerHTML = queueBadgeHtml(app.queue);
+      document.getElementById("dos-field-notes").textContent = app.field_notes || "No field inspection notes attached.";
+      document.getElementById("dos-remarks").value = app.officer_remarks || "";
+
+      const k = regs.kutumba;
+      const b = regs.bhoomi;
+      const d = regs.rccms_dispute;
+      const g = regs.gis_jurisdiction;
+
+      const incMatch = k && Math.abs(app.declared_income - k.verified_annual_income) / Math.max(k.verified_annual_income, 1) <= 0.25;
+      const gisMatch = g && g.hobli.toLowerCase() === app.hobli.toLowerCase();
+
+      document.getElementById("dos-registry-rows").innerHTML = `
+        <tr>
+          <td class="py-2.5 px-3 font-bold text-[#0D1D25]">Kutumba Income</td>
+          <td class="py-2.5 px-3 font-mono-code">Rs. ${Number(app.declared_income).toLocaleString()}</td>
+          <td class="py-2.5 px-3 font-mono-code">${k ? 'Rs. ' + Number(k.verified_annual_income).toLocaleString() : 'Not Found'}</td>
+          <td class="py-2.5 px-3 font-bold ${incMatch ? 'text-[#104C64]' : 'text-[#B6410F]'}">${incMatch ? 'MATCH' : 'MISMATCH'}</td>
+        </tr>
+        <tr>
+          <td class="py-2.5 px-3 font-bold text-[#0D1D25]">Bhoomi RTC</td>
+          <td class="py-2.5 px-3 font-mono-code">${esc(app.survey_no)}</td>
+          <td class="py-2.5 px-3">${b ? `${esc(b.owner_name)} (${b.land_acres} ac)` : 'Missing'}</td>
+          <td class="py-2.5 px-3 font-bold ${b ? 'text-[#104C64]' : 'text-[#C0754D]'}">${b ? 'VERIFIED' : 'MISSING'}</td>
+        </tr>
+        <tr>
+          <td class="py-2.5 px-3 font-bold text-[#0D1D25]">RCCMS Court</td>
+          <td class="py-2.5 px-3">No Dispute Claimed</td>
+          <td class="py-2.5 px-3">${d ? `${esc(d.case_id)} (${esc(d.dispute_type)})` : 'Clear — No Active Case'}</td>
+          <td class="py-2.5 px-3 font-bold ${!d ? 'text-[#104C64]' : 'text-[#B6410F]'}">${!d ? 'CLEAR' : 'DISPUTED'}</td>
+        </tr>
+        <tr>
+          <td class="py-2.5 px-3 font-bold text-[#0D1D25]">GIS Hobli</td>
+          <td class="py-2.5 px-3">${esc(app.village)} &rarr; ${esc(app.hobli)}</td>
+          <td class="py-2.5 px-3">${g ? `${esc(g.village)} &rarr; ${esc(g.hobli)}` : 'Unmapped'}</td>
+          <td class="py-2.5 px-3 font-bold ${gisMatch ? 'text-[#104C64]' : 'text-[#B6410F]'}">${gisMatch ? 'MATCH' : 'MISMATCH'}</td>
+        </tr>
+      `;
+
+      document.getElementById("dos-reasons").innerHTML = (app.reason_codes || []).map(r => `<li>• ${esc(r)}</li>`).join("");
+
+      if (cert) {
+        showIssuedCert({ ...cert, qr_image_url: cert.qr_image_path });
+      }
+    }
+
+    function showIssuedCert(cert) {
+      lastIssuedCertPayload = {
+        cert_id: cert.cert_id,
+        app_id: cert.app_id,
+        applicant_name: cert.applicant_name,
+        verified_income: cert.verified_income,
+        hobli: cert.hobli,
+        payload_hash: cert.payload_hash,
+        signature: cert.signature
+      };
+      document.getElementById("issued-cert-card").classList.remove("hidden");
+      document.getElementById("issued-cert-id").textContent = cert.cert_id;
+      document.getElementById("issued-hash").textContent = cert.payload_hash;
+      const wrap = document.getElementById("issued-qr-wrap");
+      if (cert.qr_image_url && apiOnline) {
+        wrap.innerHTML = `<img src="${API_BASE}${esc(cert.qr_image_url)}" alt="Signed QR" class="w-full h-full object-contain" />`;
+      } else {
+        wrap.innerHTML = buildDeterministicQrSvg(cert.payload_hash);
+      }
+    }
+
+    async function submitDecision(decision) {
+      if (!selectedAppId) return;
+      const remarks = document.getElementById("dos-remarks").value.trim();
+
+      if (apiOnline) {
+        try {
+          const data = await apiFetch(`/api/decide/${selectedAppId}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ decision, remarks })
+          });
+          if (data.certificate) {
+            showIssuedCert(data.certificate);
+          }
+          showToast(`Application ${selectedAppId} marked ${decision}.`, "success");
+          await loadSigningApps();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+        return;
+      }
+
+      if (decision === "Rejected" && !remarks) {
+        showToast("Official remarks are mandatory before rejecting an application.", "error");
+        return;
+      }
+
+      const apps = getSandboxApps();
+      const target = apps.find(a => a.app_id === selectedAppId);
+      if (!target) return;
+      target.status = decision;
+      target.officer_remarks = remarks || "Verified and digitally signed by Tahsildar.";
+
+      if (decision === "Approved") {
+        const cert_id = `CERT-KA-${Math.random().toString(16).slice(2, 10).toUpperCase()}`;
+        const canonical = JSON.stringify({
+          cert_id,
+          app_id: target.app_id,
+          applicant_name: target.applicant_name,
+          verified_income: Number(target.declared_income),
+          hobli: target.hobli
+        });
+        const payload_hash = await computeSha256Hex(canonical);
+        const signature = await computeSha256Hex(`SAKSHYA_SEAL:${payload_hash}`);
+        const cert = {
+          cert_id,
+          app_id: target.app_id,
+          applicant_name: target.applicant_name,
+          verified_income: Number(target.declared_income),
+          hobli: target.hobli,
+          payload_hash,
+          signature
+        };
+        target.issued_certificate = cert;
+        showIssuedCert(cert);
+      }
+
+      setSandboxApps(apps);
+      showToast(`Application ${selectedAppId} marked ${decision}.`, "success");
+      await loadSigningApps();
+    }
+
+    function sendCertToVerifier() {
+      if (!lastIssuedCertPayload) return;
+      document.getElementById("qr-input").value = JSON.stringify(lastIssuedCertPayload, null, 2);
+      navigateTo("verifier");
+      verifyQrNow();
+    }
+
+    /* -----------------------------------------------------------------------
+       AC / DC OVERSIGHT & BENCHMARK MODULE
+       ----------------------------------------------------------------------- */
+    async function loadOversightAndBenchmark() {
+      if (!currentUser || currentUser.role !== "oversight") return;
+      let metrics, bench;
+
+      if (apiOnline) {
+        try {
+          [metrics, bench] = await Promise.all([
+            apiFetch("/api/oversight/metrics"),
+            apiFetch("/api/benchmark")
+          ]);
+        } catch (err) {
+          showToast(err.message, "error");
+          return;
+        }
+      } else {
+        metrics = {
+          summary: {
+            total_applications: 100,
+            green_fast_track: 50,
+            yellow_desk_check: 25,
+            red_field_visit: 25,
+            sakala_sla_compliance_pct: 94.8
+          },
+          hobli_breakdown: [
+            { hobli: "Kengeri", avg_risk: 22, total_apps: 24, pending_apps: 6, high_risk_apps: 3 },
+            { hobli: "Yelahanka", avg_risk: 36, total_apps: 22, pending_apps: 8, high_risk_apps: 5 },
+            { hobli: "Bidadi", avg_risk: 52, total_apps: 20, pending_apps: 9, high_risk_apps: 7 },
+            { hobli: "Nelamangala", avg_risk: 29, total_apps: 18, pending_apps: 5, high_risk_apps: 4 },
+            { hobli: "Anekal", avg_risk: 48, total_apps: 16, pending_apps: 7, high_risk_apps: 6 }
+          ],
+          recent_audit_logs: [
+            { actor_role: "DA", action: "CERT_ISSUED", details: "Signed SHA-256 QR issued for APP-2026-001", timestamp: "2026-11-30T10:14:22" },
+            { actor_role: "RI_VA", action: "FIELD_ENDORSED", details: "Spot verification completed in Bidadi Hobli", timestamp: "2026-11-30T09:48:11" },
+            { actor_role: "SYSTEM", action: "RBAC_GUARD", details: "Blocked cross-role dashboard probe from Citizen session", timestamp: "2026-11-30T09:12:05" }
+          ]
+        };
+        bench = {
+          manual_baseline: { avg_turnaround_days: 6.8 },
+          sakshya_results: {
+            field_visits_avoided_pct: 75,
+            fast_track_share_pct: 50,
+            planted_fraud_recall_pct: 100,
+            days_saved_per_application: 4.9,
+            avg_turnaround_days: 1.9
+          }
+        };
+      }
+
+      const s = metrics.summary;
+      const tot = Math.max(s.total_applications, 1);
+      document.getElementById("kpi-total").textContent = s.total_applications;
+      document.getElementById("kpi-green").textContent = `${Math.round((s.green_fast_track / tot) * 100)}%`;
+      document.getElementById("kpi-yellow").textContent = `${Math.round((s.yellow_desk_check / tot) * 100)}%`;
+      document.getElementById("kpi-red").textContent = `${Math.round((s.red_field_visit / tot) * 100)}%`;
+      document.getElementById("kpi-sla").textContent = `${s.sakala_sla_compliance_pct}%`;
+
+      const r = bench.sakshya_results;
+      document.getElementById("benchmark-grid").innerHTML = `
+        <div class="p-4 rounded-2xl bg-[#104C64] text-white">
+          <div class="text-xs text-[#D59D80]">Field Visits Avoided</div>
+          <div class="font-mono-code text-3xl font-extrabold text-[#EAD95A] mt-1">${r.field_visits_avoided_pct}%</div>
+          <div class="text-[11px] text-[#F6F0E6]/80 mt-0.5">vs. 0% in Manual Baseline</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#F6F0E6] border border-[#104C64]/15">
+          <div class="text-xs text-[#104C64] font-semibold">Fast-Track Share</div>
+          <div class="font-mono-code text-3xl font-extrabold text-[#104C64] mt-1">${r.fast_track_share_pct}%</div>
+          <div class="text-[11px] text-[#3A322D] mt-0.5">Instant DA Signing Desk</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#F6F0E6] border border-[#B6410F]/25">
+          <div class="text-xs text-[#B6410F] font-semibold">Planted Fraud Recall</div>
+          <div class="font-mono-code text-3xl font-extrabold text-[#B6410F] mt-1">${r.planted_fraud_recall_pct}%</div>
+          <div class="text-[11px] text-[#3A322D] mt-0.5">All tampered/RCCMS caught</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#0D1D25] text-white">
+          <div class="text-xs text-[#D59D80]">Turnaround Days Saved</div>
+          <div class="font-mono-code text-3xl font-extrabold text-white mt-1">-${r.days_saved_per_application} d</div>
+          <div class="text-[11px] text-[#D59D80] mt-0.5">${r.avg_turnaround_days}d avg vs ${bench.manual_baseline.avg_turnaround_days}d manual</div>
+        </div>
+      `;
+
+      document.getElementById("hobli-grid").innerHTML = (metrics.hobli_breakdown || []).map(h => {
+        const high = h.avg_risk >= 45;
+        return `
+          <div class="p-4 rounded-2xl border ${high ? 'bg-[#B6410F]/10 border-[#B6410F]/35' : 'bg-[#FAF5EE] border-[#104C64]/15'}">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-[#0D1D25]">${esc(h.hobli)} Hobli</span>
+              <span class="font-mono-code text-xs px-2.5 py-0.5 rounded-full bg-[#0D1D25] text-[#EAD95A] font-bold">Risk ${h.avg_risk}</span>
+            </div>
+            <div class="text-xs text-[#3A322D] mt-2 flex justify-between font-mono-code">
+              <span>Total: ${h.total_apps}</span>
+              <span>Pending: ${h.pending_apps}</span>
+              <span class="text-[#B6410F] font-bold">Red: ${h.high_risk_apps}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("audit-feed").innerHTML = (metrics.recent_audit_logs || []).map(l => `
+        <div class="p-3 rounded-2xl bg-[#FAF5EE] border border-[#104C64]/12 flex items-start justify-between gap-2">
+          <div>
+            <span class="font-mono-code text-[#104C64] font-bold">[${esc(l.actor_role)}]</span>
+            <span class="text-[#0D1D25] font-bold ml-1">${esc(l.action)}</span>
+            <div class="text-[#3A322D] mt-0.5">${esc(l.details)}</div>
+          </div>
+          <span class="font-mono-code text-[10px] text-[#104C64] whitespace-nowrap">${esc(l.timestamp.split('T')[1] || l.timestamp)}</span>
+        </div>
+      `).join("");
+    }
+
+    /* -----------------------------------------------------------------------
+       PUBLIC QR VERIFIER
+       ----------------------------------------------------------------------- */
+    async function loadSampleSignedQr() {
+      const base = {
+        cert_id: "CERT-KA-8F4A21C9",
+        app_id: "APP-2026-001",
+        applicant_name: "Manjula Naik",
+        verified_income: 110000,
+        hobli: "Kengeri"
+      };
+      const payload_hash = await computeSha256Hex(JSON.stringify(base));
+      const signature = await computeSha256Hex(`SAKSHYA_SEAL:${payload_hash}`);
+      const sample = { ...base, payload_hash, signature };
+      document.getElementById("qr-input").value = JSON.stringify(sample, null, 2);
+      verifyQrNow();
+    }
+
+    function simulateTamperAttack() {
+      const raw = document.getElementById("qr-input").value.trim();
+      if (!raw) {
+        showToast("Click 'Load Sample Issued QR' first (or approve a certificate as DA) to simulate tampering.", "info");
+        return;
+      }
+      try {
+        const obj = JSON.parse(raw);
+        obj.verified_income = Number(obj.verified_income) + 1;
+        document.getElementById("qr-input").value = JSON.stringify(obj, null, 2);
+        verifyQrNow();
+      } catch (_) {
+        showToast("Invalid JSON in QR payload textarea.", "error");
+      }
+    }
+
+    async function verifyQrNow() {
+      const raw = document.getElementById("qr-input").value.trim();
+      const box = document.getElementById("qr-verify-result");
+      if (!raw) return;
+
+      if (apiOnline) {
+        try {
+          const data = await apiFetch("/api/verify-qr", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ qr_json: raw })
+          });
+          box.classList.remove("hidden");
+          if (data.valid) {
+            box.className = "p-4 rounded-2xl border-2 border-[#104C64] bg-[#104C64]/10 text-[#0D1D25] text-xs sm:text-sm space-y-1";
+            box.innerHTML = `
+              <div class="text-base font-extrabold text-[#104C64]">✓ ${esc(data.status)}</div>
+              <div>${esc(data.reason)}</div>
+              <div class="font-mono-code text-xs pt-1 text-[#24120A]">Holder: ${esc(data.certificate.applicant_name)} | Income: Rs. ${Number(data.certificate.verified_income).toLocaleString()} | Hobli: ${esc(data.certificate.hobli)}</div>
+            `;
+          } else {
+            box.className = "p-4 rounded-2xl border-2 border-[#B6410F] bg-[#B6410F]/10 text-[#24120A] text-xs sm:text-sm space-y-1";
+            box.innerHTML = `
+              <div class="text-base font-extrabold text-[#B6410F]">✕ ${esc(data.status)}</div>
+              <div>${esc(data.reason)}</div>
+            `;
+          }
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+        return;
+      }
+
+      // Local Sandbox Cryptographic Check
+      try {
+        const obj = JSON.parse(raw);
+        const canonical = JSON.stringify({
+          cert_id: obj.cert_id,
+          app_id: obj.app_id,
+          applicant_name: obj.applicant_name,
+          verified_income: Number(obj.verified_income),
+          hobli: obj.hobli
+        });
+        const recomputedHash = await computeSha256Hex(canonical);
+        const expectedSig = await computeSha256Hex(`SAKSHYA_SEAL:${recomputedHash}`);
+        box.classList.remove("hidden");
+
+        if (recomputedHash === obj.payload_hash && expectedSig === obj.signature) {
+          box.className = "p-4 rounded-2xl border-2 border-[#104C64] bg-[#104C64]/10 text-[#0D1D25] text-xs sm:text-sm space-y-1";
+          box.innerHTML = `
+            <div class="text-base font-extrabold text-[#104C64]">✓ AUTHENTIC_VERIFIED</div>
+            <div>SHA-256 digest &amp; Karnataka Revenue digital seal verified intact.</div>
+            <div class="font-mono-code text-xs pt-1 text-[#24120A]">Holder: ${esc(obj.applicant_name)} | Income: Rs. ${Number(obj.verified_income).toLocaleString()} | Hobli: ${esc(obj.hobli)}</div>
+          `;
+        } else {
+          box.className = "p-4 rounded-2xl border-2 border-[#B6410F] bg-[#B6410F]/10 text-[#24120A] text-xs sm:text-sm space-y-1";
+          box.innerHTML = `
+            <div class="text-base font-extrabold text-[#B6410F]">✕ TAMPERED_OR_FORGED</div>
+            <div>SHA-256 hash or digital seal mismatch — certificate fields have been altered after issuance!</div>
+          `;
+        }
+      } catch (_) {
+        showToast("Invalid JSON payload.", "error");
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
