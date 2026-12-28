@@ -1,0 +1,45 @@
+/* A · HERITAGE — built from your own Mysuru palette: deep dusk navy, sandstone, terracotta, gold. Warm and distinctive. */
+:root{--bg:#F4EADB;--tint:#EADDC8;--line:#D9C8AB;--ink:#16202A;--ink-2:#5E5444;--accent:#B6410F;--accent-dk:#8F320B;--ok:#3F7A55;--warn:#B58A12;--bad:#A8321E;
+  --serif:"Newsreader",Georgia,serif}
+.top{background:#0D1D25;border-bottom:5px solid #D59D80}
+.brand{color:#F4EADB;font-size:1.45rem}.brand span{color:#D59D80}
+.nav-tab{color:#A9BAC2}.nav-tab:hover{color:#fff}.nav-tab.active{color:#fff;border-bottom-color:#EAD95A}
+.session,.user b{color:#F4EADB}.user .muted{color:#A9BAC2}.user .link,.session .link{color:#EAD95A}
+h1{font-weight:600;font-size:1.9rem}
+.page-head{border-bottom:1px solid var(--line);padding-bottom:20px}
+.btn{background:#B6410F;border-color:#B6410F;color:#fff;border-radius:3px}.btn:hover{background:#8F320B}
+.btn-ghost{background:transparent;color:#16202A;border-color:#B9A583}.btn-ghost:hover{background:var(--tint)}
+.btn-danger{background:transparent;color:var(--bad);border-color:#D3A397}
+.view>.sec,#apply-form,.case,.split-1-2>div:last-child{background:#FBF5EA;border:1px solid var(--line);border-top:3px solid #D59D80;border-radius:2px;padding:24px}
+.sec>h2{font:600 1.05rem var(--serif);color:#0D1D25}
+.view>.sec.rule{border-top:3px solid #D59D80}
+.case{margin-bottom:14px}.cases{gap:0}
+.lane-box{background:#0D1D25;color:#F4EADB;padding:18px 22px;border-radius:2px}
+.lane-box .t{color:#fff}.lane-box .muted{color:#D59D80}
+.lane-green .t::before{background:#7FD19B}.lane-amber .t::before{background:#EAD95A}.lane-red .t::before{background:#F08A66}
+.figures{background:#0D1D25;color:#F4EADB;padding:26px;border-radius:2px}.fig span{color:#A9BAC2}.fig b{color:#fff}
+.dist{height:8px}.item.active{background:#EFDFC2}
+th{color:#5E5444;border-bottom:2px solid #D59D80}
+.input,select{border-bottom-color:#B9A583}
+.toast{border-radius:2px}
+
+/* ---- Heritage header, identity and credits ---- */
+:root{--serif:"Playfair Display",Georgia,serif}
+.bar{padding-top:16px;gap:10px 28px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 0 14px;color:#F4EADB}
+.brand svg.seal{display:block;width:44px;height:44px;flex:none;color:#D59D80}
+.brand .bw{display:block;font:700 1.55rem/1.1 var(--serif);letter-spacing:.02em;color:#F4EADB}
+.brand .bw span[lang]{display:inline-block;margin-left:10px;padding:1px 10px;border-radius:99px;background:#D59D80;color:#0D1D25;font:600 .78rem/1.5 "Noto Sans Kannada",var(--sans);vertical-align:3px}
+.tagline{display:block;font:500 11px var(--sans);color:#D59D80;letter-spacing:.02em;margin-top:3px}
+#role-nav{margin:0 auto 14px;align-self:center;gap:4px;padding:4px;background:rgba(255,255,255,.07);border-radius:99px}
+.nav-tab{padding:8px 18px;margin:0;border:0;border-radius:99px;color:#C9D5DA}
+.nav-tab:hover{color:#fff}.nav-tab.active{background:#104C64;color:#fff;border:0}
+.session{display:flex;align-items:center;gap:14px;padding-bottom:14px}
+.api{border:1px solid #35505C;border-radius:99px;padding:3px 12px;color:#C9D5DA;font:500 12px var(--mono)}
+#guest-signin-btn{display:inline-flex}
+.eyebrow{color:#B6410F}
+.rolehead h2{color:#0D1D25}
+#auth-card,.split>.sec{background:#FBF5EA;border:1px solid var(--line);border-top:3px solid #D59D80;border-radius:2px;padding:24px}
+footer{font-size:12.5px;color:#5E5444}footer b{color:#0D1D25}
+.badge-grey{color:#5E5444}
+.top .wrap{max-width:1240px}
