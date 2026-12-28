@@ -47,7 +47,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-FRONTEND_HTML = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_HTML = FRONTEND_DIR / "index.html"
 
 
 @app.on_event("startup")
@@ -61,6 +62,11 @@ QR_DIR.mkdir(parents=True, exist_ok=True)
 SAMPLE_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static/qr", StaticFiles(directory=str(QR_DIR)), name="qr_static")
 app.mount("/static/samples", StaticFiles(directory=str(SAMPLE_DIR)), name="sample_static")
+app.mount(
+    "/frontend",
+    StaticFiles(directory=str(FRONTEND_DIR)),
+    name="frontend"
+)
 
 
 class RegisterRequest(BaseModel):
@@ -643,3 +649,8 @@ def run_benchmark(current_user: dict = Depends(require_roles("oversight"))):
             "days_saved_per_application": round(manual_avg_days - sakshya_avg_days, 2),
         },
     }
+app.mount(
+    "/frontend",
+    StaticFiles(directory=str(FRONTEND_DIR)),
+    name="frontend"
+)
